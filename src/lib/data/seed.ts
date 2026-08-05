@@ -1,0 +1,740 @@
+import type {
+  AppState,
+  Assignment,
+  Course,
+  EmailRule,
+  Member,
+  NotificationItem,
+  Team,
+} from "../types"
+
+export const STAFF_ID = "m-marisol"
+export const ADMIN_ID = "m-janice"
+
+export const PERSONAS = {
+  staff: {
+    id: STAFF_ID,
+    name: "Marisol Reyes",
+    initials: "MR",
+    role: "Care Aide",
+    site: "Cedar Court · Care Aides",
+  },
+  admin: {
+    id: ADMIN_ID,
+    name: "Janice Whitlock",
+    initials: "JW",
+    role: "Administrator",
+    site: "New Vista Society",
+  },
+} as const
+
+export const courses: Course[] = [
+  {
+    id: "c-violence",
+    name: "Provincial Violence Prevention Curriculum",
+    short: "Violence Prevention",
+    provider: "SWITCH BC · LearningHub",
+    mins: "90 min",
+    renewal: "3years",
+    renewalLabel: "Renews every 3 years",
+    trainingUrl: "https://learninghub.phsa.ca",
+  },
+  {
+    id: "c-safe-handling",
+    name: "Safe Handling & MSI Prevention",
+    short: "Safe Handling",
+    provider: "SafeCare BC",
+    mins: "3 hrs",
+    renewal: "annual",
+    renewalLabel: "Renews annually",
+    trainingUrl: "https://www.safecarebc.ca",
+  },
+  {
+    id: "c-whmis",
+    name: "WHMIS 2015",
+    short: "WHMIS 2015",
+    provider: "WorkSafeBC",
+    mins: "45 min",
+    renewal: "annual",
+    renewalLabel: "Renews annually",
+    trainingUrl: "https://www.worksafebc.com",
+  },
+  {
+    id: "c-infection",
+    name: "Infection Prevention & Control",
+    short: "Infection Control",
+    provider: "SafeCare BC",
+    mins: "60 min",
+    renewal: "annual",
+    renewalLabel: "Renews annually",
+    trainingUrl: "https://www.safecarebc.ca",
+  },
+  {
+    id: "c-n95",
+    name: "N95 Respirator Fit Test",
+    short: "N95 Fit Test",
+    provider: "SafeCare BC",
+    mins: "30 min",
+    renewal: "annual",
+    renewalLabel: "Renews annually",
+    trainingUrl: "https://www.safecarebc.ca",
+  },
+  {
+    id: "c-first-aid",
+    name: "Occupational First Aid Level 1",
+    short: "First Aid L1",
+    provider: "WorkSafeBC",
+    mins: "8 hrs",
+    renewal: "3years",
+    renewalLabel: "Renews every 3 years",
+  },
+  {
+    id: "c-foodsafe",
+    name: "FOODSAFE Level 1",
+    short: "FOODSAFE",
+    provider: "BC Ministry of Health",
+    mins: "8 hrs",
+    renewal: "5years",
+    renewalLabel: "Renews every 5 years",
+  },
+  {
+    id: "c-sanyas",
+    name: "San'yas Indigenous Cultural Safety — Core Health",
+    short: "San'yas ICS Core",
+    provider: "PHSA",
+    mins: "8 hrs",
+    renewal: "none",
+    renewalLabel: "No renewal",
+    trainingUrl: "https://www.sanyas.ca",
+  },
+  {
+    id: "c-gpa",
+    name: "Gentle Persuasive Approaches in Dementia Care",
+    short: "GPA Dementia Care",
+    provider: "GPA",
+    mins: "7 hrs",
+    renewal: "2years",
+    renewalLabel: "Renews every 2 years",
+  },
+  {
+    id: "c-fire",
+    name: "Emergency Preparedness & Fire Safety",
+    short: "Fire Safety",
+    provider: "New Vista Society",
+    mins: "40 min",
+    renewal: "annual",
+    renewalLabel: "Renews annually",
+  },
+  {
+    id: "c-hand",
+    name: "Hand Hygiene",
+    short: "Hand Hygiene",
+    provider: "Fraser Health LearningHub",
+    mins: "20 min",
+    renewal: "annual",
+    renewalLabel: "Renews annually",
+  },
+  {
+    id: "c-johsc",
+    name: "Joint OH&S Committee Training",
+    short: "JOHSC",
+    provider: "WorkSafeBC",
+    mins: "8 hrs",
+    renewal: "annual",
+    renewalLabel: "Renews annually",
+  },
+]
+
+const careAideCourses = [
+  "c-violence",
+  "c-safe-handling",
+  "c-whmis",
+  "c-infection",
+  "c-n95",
+  "c-sanyas",
+  "c-gpa",
+  "c-fire",
+  "c-hand",
+]
+
+export const teams: Team[] = [
+  { id: "t-care", name: "Care Aides", courseIds: careAideCourses, memberCount: 28 },
+  {
+    id: "t-lpn",
+    name: "Licensed Practical Nurses",
+    courseIds: [...careAideCourses, "c-first-aid", "c-johsc"],
+    memberCount: 9,
+  },
+  {
+    id: "t-rn",
+    name: "Registered Nurses",
+    courseIds: [...careAideCourses, "c-first-aid", "c-johsc", "c-foodsafe"],
+    memberCount: 5,
+  },
+  {
+    id: "t-food",
+    name: "Food Services",
+    courseIds: ["c-violence", "c-whmis", "c-foodsafe", "c-fire", "c-hand", "c-sanyas"],
+    memberCount: 11,
+  },
+  {
+    id: "t-house",
+    name: "Housekeeping",
+    courseIds: ["c-violence", "c-whmis", "c-infection", "c-fire", "c-hand", "c-sanyas", "c-safe-handling"],
+    memberCount: 8,
+  },
+  {
+    id: "t-rec",
+    name: "Recreation",
+    courseIds: ["c-violence", "c-whmis", "c-fire", "c-hand", "c-sanyas", "c-gpa", "c-infection"],
+    memberCount: 4,
+  },
+  {
+    id: "t-fac",
+    name: "Facilities",
+    courseIds: ["c-violence", "c-whmis", "c-fire", "c-hand", "c-first-aid", "c-johsc"],
+    memberCount: 3,
+  },
+  {
+    id: "t-admin",
+    name: "Administration",
+    courseIds: ["c-violence", "c-whmis", "c-fire", "c-hand", "c-sanyas"],
+    memberCount: 6,
+  },
+]
+
+export const members: Member[] = [
+  {
+    id: "m-amrit",
+    name: "Amrit Dhaliwal",
+    initials: "AD",
+    role: "Care Aide",
+    teamId: "t-care",
+    email: "amrit.dhaliwal@newvista.ca",
+    site: "Cedar Court",
+    archived: false,
+    inviteAccepted: true,
+    lastActivity: "2 Aug 2026",
+  },
+  {
+    id: "m-grace",
+    name: "Grace Okonkwo",
+    initials: "GO",
+    role: "Licensed Practical Nurse",
+    teamId: "t-lpn",
+    email: "grace.okonkwo@newvista.ca",
+    site: "Cedar Court",
+    archived: false,
+    inviteAccepted: true,
+    lastActivity: "28 Jul 2026",
+  },
+  {
+    id: STAFF_ID,
+    name: "Marisol Reyes",
+    initials: "MR",
+    role: "Care Aide",
+    teamId: "t-care",
+    email: "marisol.reyes@newvista.ca",
+    site: "Cedar Court",
+    archived: false,
+    inviteAccepted: true,
+    lastActivity: "14 Jun 2026",
+  },
+  {
+    id: "m-tomas",
+    name: "Tomas Berg",
+    initials: "TB",
+    role: "Food Services",
+    teamId: "t-food",
+    email: "tomas.berg@newvista.ca",
+    site: "Cedar Court",
+    archived: false,
+    inviteAccepted: true,
+    lastActivity: "19 Jul 2026",
+  },
+  {
+    id: "m-lena",
+    name: "Lena Petrov",
+    initials: "LP",
+    role: "Registered Nurse",
+    teamId: "t-rn",
+    email: "lena.petrov@newvista.ca",
+    site: "Cedar Court",
+    archived: false,
+    inviteAccepted: true,
+    lastActivity: "30 Jul 2026",
+  },
+  {
+    id: "m-ravi",
+    name: "Ravi Sekhon",
+    initials: "RS",
+    role: "Housekeeping",
+    teamId: "t-house",
+    email: "ravi.sekhon@newvista.ca",
+    site: "Cedar Court",
+    archived: false,
+    inviteAccepted: true,
+    lastActivity: "11 Jul 2026",
+  },
+  {
+    id: "m-aiko",
+    name: "Aiko Tanaka",
+    initials: "AT",
+    role: "Recreation Aide",
+    teamId: "t-rec",
+    email: "aiko.tanaka@newvista.ca",
+    site: "Cedar Court",
+    archived: false,
+    inviteAccepted: true,
+    lastActivity: "3 Jun 2026",
+  },
+  {
+    id: "m-daniel",
+    name: "Daniel Mwangi",
+    initials: "DM",
+    role: "Care Aide",
+    teamId: "t-care",
+    email: "daniel.mwangi@newvista.ca",
+    site: "Cedar Court",
+    archived: false,
+    invitedAt: "1 Aug 2026",
+    inviteAccepted: false,
+    lastActivity: "—",
+  },
+  {
+    id: "m-fatima",
+    name: "Fatima Haidari",
+    initials: "FH",
+    role: "Care Aide",
+    teamId: "t-care",
+    email: "fatima.haidari@newvista.ca",
+    site: "Cedar Court",
+    archived: false,
+    inviteAccepted: true,
+    lastActivity: "22 Jul 2026",
+  },
+  {
+    id: "m-colin",
+    name: "Colin Frizzell",
+    initials: "CF",
+    role: "Maintenance",
+    teamId: "t-fac",
+    email: "colin.frizzell@newvista.ca",
+    site: "Cedar Court",
+    archived: false,
+    inviteAccepted: true,
+    lastActivity: "2 Jul 2026",
+  },
+  {
+    id: "m-paulo",
+    name: "Paulo Mendes",
+    initials: "PM",
+    role: "Care Aide",
+    teamId: "t-care",
+    email: "paulo.mendes@newvista.ca",
+    site: "Cedar Court",
+    archived: false,
+    inviteAccepted: true,
+    lastActivity: "22 Jul 2026",
+  },
+  {
+    id: "m-bev",
+    name: "Bev Cardinal",
+    initials: "BC",
+    role: "Care Aide",
+    teamId: "t-care",
+    email: "bev.cardinal@newvista.ca",
+    site: "Cedar Court",
+    archived: false,
+    inviteAccepted: true,
+    lastActivity: "20 Jul 2026",
+  },
+  {
+    id: "m-hana",
+    name: "Hana Yusuf",
+    initials: "HY",
+    role: "Care Aide",
+    teamId: "t-care",
+    email: "hana.yusuf@newvista.ca",
+    site: "Cedar Court",
+    archived: false,
+    inviteAccepted: true,
+    lastActivity: "18 Jul 2026",
+  },
+  {
+    id: "m-deb",
+    name: "Deb Kirkland",
+    initials: "DK",
+    role: "Care Aide",
+    teamId: "t-care",
+    email: "deb.kirkland@newvista.ca",
+    site: "Cedar Court",
+    archived: false,
+    inviteAccepted: true,
+    lastActivity: "21 Jul 2026",
+  },
+  {
+    id: "m-suki",
+    name: "Suki Lam",
+    initials: "SL",
+    role: "Care Aide",
+    teamId: "t-care",
+    email: "suki.lam@newvista.ca",
+    site: "Cedar Court",
+    archived: false,
+    inviteAccepted: true,
+    lastActivity: "19 Jul 2026",
+  },
+  {
+    id: ADMIN_ID,
+    name: "Janice Whitlock",
+    initials: "JW",
+    role: "Administrator",
+    teamId: "t-admin",
+    email: "janice.whitlock@newvista.ca",
+    site: "Head Office",
+    archived: false,
+    inviteAccepted: true,
+    lastActivity: "4 Aug 2026",
+  },
+]
+
+function a(
+  memberId: string,
+  courseId: string,
+  status: Assignment["status"],
+  extras: Partial<Assignment> = {}
+): Assignment {
+  return {
+    id: `a-${memberId}-${courseId}`,
+    memberId,
+    courseId,
+    source: "team",
+    assignedAt: "2025-01-01",
+    status,
+    ...extras,
+  }
+}
+
+/** Marisol's record — matches the design story */
+const marisolAssignments: Assignment[] = [
+  a(STAFF_ID, "c-safe-handling", "expired", {
+    completedAt: "2025-06-14",
+    expiresAt: "2026-06-14",
+    certificateName: "safe-handling-2025.pdf",
+    certificateUploadedAt: "2025-06-14",
+  }),
+  a(STAFF_ID, "c-n95", "expiring", {
+    completedAt: "2025-08-18",
+    expiresAt: "2026-08-18",
+    certificateName: "n95-fit-2025.pdf",
+    certificateUploadedAt: "2025-08-18",
+  }),
+  a(STAFF_ID, "c-gpa", "not_started", {
+    source: "manual",
+    assignedBy: "Janice Whitlock",
+    assignedAt: "2026-07-28",
+    dueDate: "2026-09-03",
+  }),
+  a(STAFF_ID, "c-violence", "valid", {
+    completedAt: "2026-03-03",
+    expiresAt: "2029-03-03",
+    certificateName: "violence-prevention.pdf",
+    certificateUploadedAt: "2026-03-03",
+  }),
+  a(STAFF_ID, "c-whmis", "valid", {
+    completedAt: "2026-01-12",
+    expiresAt: "2027-01-12",
+    certificateName: "whmis-2015.pdf",
+    certificateUploadedAt: "2026-01-12",
+  }),
+  a(STAFF_ID, "c-infection", "valid", {
+    completedAt: "2026-02-09",
+    expiresAt: "2027-02-09",
+    certificateName: "ipac.pdf",
+    certificateUploadedAt: "2026-02-09",
+  }),
+  a(STAFF_ID, "c-hand", "valid", {
+    completedAt: "2026-04-02",
+    expiresAt: "2027-04-02",
+    certificateName: "hand-hygiene.pdf",
+    certificateUploadedAt: "2026-04-02",
+  }),
+  a(STAFF_ID, "c-sanyas", "valid", {
+    completedAt: "2024-11-06",
+    expiresAt: null,
+    certificateName: "sanyas-core.pdf",
+    certificateUploadedAt: "2024-11-06",
+  }),
+  a(STAFF_ID, "c-fire", "valid", {
+    completedAt: "2025-10-21",
+    expiresAt: "2026-10-21",
+    certificateName: "fire-safety.pdf",
+    certificateUploadedAt: "2025-10-21",
+  }),
+]
+
+function allValid(memberId: string, courseIds: string[]): Assignment[] {
+  return courseIds.map((courseId, i) =>
+    a(memberId, courseId, "valid", {
+      completedAt: `2026-0${(i % 6) + 1}-15`,
+      expiresAt: courseId === "c-sanyas" ? null : `2027-0${(i % 6) + 1}-15`,
+      certificateName: `${courseId}.pdf`,
+      certificateUploadedAt: `2026-0${(i % 6) + 1}-15`,
+    })
+  )
+}
+
+const otherAssignments: Assignment[] = [
+  ...allValid("m-amrit", careAideCourses),
+  ...allValid(
+    "m-grace",
+    careAideCourses.filter((id) => id !== "c-n95").concat(["c-first-aid", "c-johsc"])
+  ),
+  a("m-grace", "c-n95", "expiring", {
+    completedAt: "2025-08-13",
+    expiresAt: "2026-08-13",
+    certificateName: "n95.pdf",
+    certificateUploadedAt: "2025-08-13",
+  }),
+  ...allValid(
+    "m-tomas",
+    ["c-violence", "c-whmis", "c-fire", "c-hand", "c-sanyas"].concat([])
+  ),
+  a("m-tomas", "c-foodsafe", "expiring", {
+    completedAt: "2021-08-20",
+    expiresAt: "2026-08-20",
+    certificateName: "foodsafe.pdf",
+    certificateUploadedAt: "2021-08-20",
+  }),
+  ...allValid("m-lena", [...careAideCourses, "c-first-aid", "c-johsc", "c-foodsafe"]),
+  ...allValid("m-ravi", [
+    "c-violence",
+    "c-whmis",
+    "c-infection",
+    "c-fire",
+    "c-hand",
+    "c-sanyas",
+    "c-safe-handling",
+  ]),
+  ...allValid("m-aiko", ["c-violence", "c-whmis", "c-fire", "c-hand", "c-sanyas"]),
+  a("m-aiko", "c-gpa", "not_started", { assignedAt: "2026-06-01" }),
+  a("m-aiko", "c-infection", "not_started", { assignedAt: "2026-06-01" }),
+  ...careAideCourses.map((courseId) =>
+    a("m-daniel", courseId, "invited", { assignedAt: "2026-08-01" })
+  ),
+  ...allValid("m-fatima", careAideCourses),
+  ...allValid("m-colin", ["c-violence", "c-fire", "c-hand", "c-first-aid"]),
+  a("m-colin", "c-whmis", "expired", {
+    completedAt: "2025-07-02",
+    expiresAt: "2026-07-02",
+    certificateName: "whmis.pdf",
+    certificateUploadedAt: "2025-07-02",
+  }),
+  a("m-colin", "c-johsc", "not_started", { assignedAt: "2026-05-01" }),
+  ...allValid(
+    "m-paulo",
+    careAideCourses.filter((id) => id !== "c-n95")
+  ),
+  a("m-paulo", "c-n95", "expired", {
+    completedAt: "2025-07-23",
+    expiresAt: "2026-07-23",
+    certificateName: "n95.pdf",
+    certificateUploadedAt: "2025-07-23",
+  }),
+  ...allValid(
+    "m-bev",
+    careAideCourses.filter((id) => id !== "c-infection")
+  ),
+  a("m-bev", "c-infection", "expiring", {
+    completedAt: "2025-08-10",
+    expiresAt: "2026-08-10",
+    certificateName: "ipac.pdf",
+    certificateUploadedAt: "2025-08-10",
+  }),
+  ...allValid(
+    "m-hana",
+    careAideCourses.filter((id) => id !== "c-fire")
+  ),
+  a("m-hana", "c-fire", "expiring", {
+    completedAt: "2025-08-15",
+    expiresAt: "2026-08-15",
+    certificateName: "fire.pdf",
+    certificateUploadedAt: "2025-08-15",
+  }),
+  ...allValid(
+    "m-deb",
+    careAideCourses.filter((id) => id !== "c-hand")
+  ),
+  a("m-deb", "c-hand", "expiring", {
+    completedAt: "2025-08-17",
+    expiresAt: "2026-08-17",
+    certificateName: "hand.pdf",
+    certificateUploadedAt: "2025-08-17",
+  }),
+  ...allValid(
+    "m-suki",
+    careAideCourses.filter((id) => id !== "c-violence")
+  ),
+  a("m-suki", "c-violence", "expiring", {
+    completedAt: "2023-08-18",
+    expiresAt: "2026-08-18",
+    certificateName: "violence.pdf",
+    certificateUploadedAt: "2023-08-18",
+  }),
+]
+
+export const emailRules: EmailRule[] = [
+  {
+    id: "er-assigned",
+    title: "A course is assigned",
+    description:
+      "Sent the moment an admin assigns a course, or when someone joins a team that requires it.",
+    who: "the staff member",
+    enabled: true,
+  },
+  {
+    id: "er-expiring",
+    title: "A certificate is 14 days from expiring",
+    description: "One reminder, two weeks out, with a link to renew and upload.",
+    who: "the staff member",
+    enabled: true,
+  },
+  {
+    id: "er-expired",
+    title: "A certificate has expired",
+    description: "Sent on the expiry date and every 7 days after until it is renewed.",
+    who: "the staff member and their team lead",
+    enabled: true,
+  },
+  {
+    id: "er-deadline",
+    title: "A deadline is missed on a new assignment",
+    description: "For courses assigned with a due date the person has not met.",
+    who: "the staff member and their team lead",
+    enabled: true,
+  },
+  {
+    id: "er-digest",
+    title: "Weekly compliance digest",
+    description: "A summary of expiries, overdue courses and new certificates uploaded.",
+    who: "administrators",
+    enabled: true,
+  },
+  {
+    id: "er-uploaded",
+    title: "A certificate is uploaded",
+    description: "A receipt confirming what was recorded and the new expiry date.",
+    who: "the staff member",
+    enabled: false,
+  },
+]
+
+export const seedNotifications: NotificationItem[] = [
+  {
+    id: "n1",
+    title: "Safe Handling expired",
+    body: "Your Safe Handling certificate lapsed on 14 Jun. Renew and upload when ready.",
+    date: "3 Aug 2026, 6:00 am",
+    read: false,
+    href: "/staff/courses/c-safe-handling",
+  },
+  {
+    id: "n2",
+    title: "N95 Fit Test expiring",
+    body: "Expires 18 Aug 2026 — 14 days remaining.",
+    date: "4 Aug 2026, 6:00 am",
+    read: false,
+    href: "/staff/courses/c-n95",
+  },
+  {
+    id: "n3",
+    title: "GPA Dementia Care assigned",
+    body: "Janice Whitlock assigned this course on 28 Jul. Due 3 Sep 2026.",
+    date: "28 Jul 2026, 2:14 pm",
+    read: true,
+    href: "/staff/courses/c-gpa",
+  },
+]
+
+export function createSeedState(): AppState {
+  return {
+    role: "staff",
+    onboardingComplete: true,
+    members: structuredClone(members),
+    teams: structuredClone(teams),
+    courses: structuredClone(courses),
+    assignments: structuredClone([...marisolAssignments, ...otherAssignments]),
+    activity: [
+      {
+        id: "act1",
+        memberId: STAFF_ID,
+        text: "Reminder email sent — Safe Handling overdue",
+        date: "3 Aug 2026, 6:00 am",
+      },
+      {
+        id: "act2",
+        memberId: STAFF_ID,
+        text: "GPA Dementia Care assigned by Janice Whitlock",
+        date: "28 Jul 2026, 2:14 pm",
+      },
+      {
+        id: "act3",
+        memberId: STAFF_ID,
+        text: "Certificate uploaded — Hand Hygiene",
+        date: "2 Apr 2026, 9:41 am",
+      },
+      {
+        id: "act4",
+        memberId: STAFF_ID,
+        text: "Moved from Recreation to Care Aides",
+        date: "11 Jan 2026, 10:02 am",
+      },
+      {
+        id: "act5",
+        memberId: STAFF_ID,
+        text: "Invite accepted",
+        date: "4 Feb 2023, 8:30 am",
+      },
+    ],
+    emailRules: structuredClone(emailRules),
+    notifications: structuredClone(seedNotifications),
+    auditLog: [
+      {
+        id: "au1",
+        text: "Janice Whitlock assigned GPA Dementia Care to 45 people",
+        date: "28 Jul 2026, 2:14 pm",
+      },
+      {
+        id: "au2",
+        text: "Marcus Ede archived Peter Salmond",
+        date: "24 Jul 2026, 11:02 am",
+      },
+      {
+        id: "au3",
+        text: "Janice Whitlock added Hand Hygiene to team Care Aides",
+        date: "19 Jul 2026, 4:38 pm",
+      },
+      {
+        id: "au4",
+        text: "Janice Whitlock invited Daniel Mwangi",
+        date: "1 Aug 2026, 9:15 am",
+      },
+    ],
+  }
+}
+
+export const MATRIX_COURSE_ORDER = [
+  "c-violence",
+  "c-safe-handling",
+  "c-whmis",
+  "c-infection",
+  "c-n95",
+  "c-first-aid",
+  "c-foodsafe",
+  "c-sanyas",
+  "c-gpa",
+  "c-fire",
+  "c-hand",
+  "c-johsc",
+] as const

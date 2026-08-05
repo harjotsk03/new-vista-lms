@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#EFEDE9;font-family:Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#0E5AA7}a:hover{color:#0A4278}
+.dv-turn{padding:40px 44px 32px;border-bottom:1px solid rgba(0,0,0,.08);scroll-margin-top:16px}
+.dv-thd{display:flex;align-items:baseline;gap:10px;margin:0 0 20px}
+.dv-tid{font:600 10px ui-monospace,Menlo,monospace;padding:3px 7px;background:#1a1a1a;color:#fff;border-radius:4px;text-decoration:none}
+.dv-tname{font:600 13px/1.2 Figtree,sans-serif;color:#1a1a1a}
+.dv-opts{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start}
+.dv-opt{flex:none;display:flex;flex-direction:column;gap:9px;scroll-margin-top:16px}
+.dv-oid{font:600 10.5px ui-monospace,Menlo,monospace;padding:3px 7px;background:rgba(0,0,0,.08);color:#1a1a1a;border-radius:5px;text-decoration:none}
+.dv-olabel{display:flex;align-items:baseline;gap:8px;font:400 11.5px/1.3 Figtree,sans-serif;color:rgba(0,0,0,.55)}
+.dv-card{max-width:100%;background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.06);overflow:hidden}
+.dv-opt:target .dv-oid{background:#0E5AA7;color:#fff}
+.dv-next{margin:24px 0 0;font:12px/1.6 Figtree,sans-serif;color:rgba(0,0,0,.5)}
+</style>
+</helmet>
+
+<section class="dv-turn" id="t1">
+<div class="dv-thd"><a class="dv-tid" href="#t1">1</a><span class="dv-tname">New Vista Society — training &amp; certification tracker</span></div>
+
+<div class="dv-opts">
+
+<div class="dv-opt" id="1z">
+<div class="dv-olabel"><a class="dv-oid" href="#1z">1z</a>Assumptions &amp; design system</div>
+<div class="dv-card" style="width:620px;padding:30px 32px;display:flex;flex-direction:column;gap:22px">
+  <div style="display:flex;align-items:center;gap:14px;padding-bottom:18px;border-bottom:1px solid #E6E4E0">
+    <img src="uploads/pasted-1785888278549-0.png" alt="New Vista Healthcare &amp; Housing" style="height:34px;width:auto">
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:9px">
+    <div style="font:700 13px Figtree;color:#1B1D21">What I assumed</div>
+    <ul style="margin:0;padding-left:17px;font:400 13px/1.65 Figtree;color:#4A4F55;display:flex;flex-direction:column;gap:5px">
+      <li>Training itself happens elsewhere (SafeCare BC, LearningHub, WorkSafeBC). This system tracks <em>who owes what</em> and holds the certificate.</li>
+      <li>Uploading a certificate marks the course complete immediately — no admin approval step.</li>
+      <li>Expiry is calculated from the course's renewal period, not typed by staff.</li>
+      <li>Teams are job roles. A role carries a default course set; admins can also assign one-off courses to a person.</li>
+      <li>~74 staff, 12 courses. Leavers are archived, never deleted.</li>
+    </ul>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div style="font:700 13px Figtree;color:#1B1D21">Status language — the spine of the whole product</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <span style="display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:20px;background:#E9F5EC;color:#1F6B38;font:600 12px Figtree"><span style="width:7px;height:7px;border-radius:50%;background:#3E9B4E"></span>Valid</span>
+      <span style="display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:20px;background:#FDF0DF;color:#9C5400;font:600 12px Figtree"><span style="width:7px;height:7px;border-radius:50%;background:#E07B12"></span>Expiring — 14 days</span>
+      <span style="display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:20px;background:#FBE8F2;color:#A11167;font:600 12px Figtree"><span style="width:7px;height:7px;border-radius:50%;background:#C4187F"></span>Expired</span>
+      <span style="display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:20px;background:#EDF0F3;color:#5A6068;font:600 12px Figtree"><span style="width:7px;height:7px;border-radius:50%;background:#98A0A8"></span>Not started</span>
+      <span style="display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:20px;background:#E4F4FA;color:#0B6C89;font:600 12px Figtree"><span style="width:7px;height:7px;border-radius:50%;background:#33AFD3"></span>Invited</span>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div style="font:700 13px Figtree;color:#1B1D21">Palette, pulled from the logo</div>
+    <div style="display:flex;gap:10px">
+      <div style="flex:1;height:52px;border-radius:8px;background:#0E5AA7;display:flex;align-items:flex-end;padding:6px;font:600 9.5px ui-monospace,monospace;color:#fff">0E5AA7</div>
+      <div style="flex:1;height:52px;border-radius:8px;background:#3E9B4E;display:flex;align-items:flex-end;padding:6px;font:600 9.5px ui-monospace,monospace;color:#fff">3E9B4E</div>
+      <div style="flex:1;height:52px;border-radius:8px;background:#E07B12;display:flex;align-items:flex-end;padding:6px;font:600 9.5px ui-monospace,monospace;color:#fff">E07B12</div>
+      <div style="flex:1;height:52px;border-radius:8px;background:#C4187F;display:flex;align-items:flex-end;padding:6px;font:600 9.5px ui-monospace,monospace;color:#fff">C4187F</div>
+      <div style="flex:1;height:52px;border-radius:8px;background:#33AFD3;display:flex;align-items:flex-end;padding:6px;font:600 9.5px ui-monospace,monospace;color:#fff">33AFD3</div>
+      <div style="flex:1;height:52px;border-radius:8px;background:#F7F6F4;border:1px solid #E6E4E0;display:flex;align-items:flex-end;padding:6px;font:600 9.5px ui-monospace,monospace;color:#6B7076">F7F6F4</div>
+    </div>
+    <div style="font:400 12px/1.6 Figtree;color:#6B7076">Deep blue carries actions. Green / amber / magenta are reserved for compliance status only, so a coloured pixel always means something. Type is Figtree throughout.</div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:9px;padding-top:18px;border-top:1px solid #E6E4E0">
+    <div style="font:700 13px Figtree;color:#1B1D21">Open questions for you</div>
+    <ul style="margin:0;padding-left:17px;font:400 13px/1.65 Figtree;color:#4A4F55;display:flex;flex-direction:column;gap:5px">
+      <li>Should an expired course block anything, or is it reporting only?</li>
+      <li>Do managers need a view of just their own team, or is it one admin role for everyone?</li>
+      <li>Real course renewal periods — I've used plausible ones; you'll want to correct them.</li>
+    </ul>
+  </div>
+</div>
+</div>
+
+<div class="dv-opt" id="1a">
+<div class="dv-olabel"><a class="dv-oid" href="#1a">1a</a>Staff dashboard — direction A: the action list</div>
+<div class="dv-card" style="width:1240px">
+<div style="display:flex;height:800px;background:#F7F6F4;color:#1B1D21">
+  <aside style="width:214px;flex:none;background:#fff;border-right:1px solid #E6E4E0;display:flex;flex-direction:column;padding:16px 12px;gap:20px">
+    <div style="padding:2px 8px"><img src="uploads/pasted-1785888278549-0.png" alt="New Vista" style="height:26px;width:auto"></div>
+    <div style="display:flex;flex-direction:column;gap:2px">
+      <sc-for list="{{ staffNav1 }}" as="n" hint-placeholder-count="3">
+        <div style="display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;font:500 13.5px Figtree;color:#4A4F55;position:relative">
+          <sc-if value="{{ n.active }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;inset:0;background:#EAF1F9;border-radius:8px"></span></sc-if>
+          <span style="width:15px;height:15px;border-radius:4px;background:#D6DEE7;position:relative"></span>
+          <span style="position:relative">{{ n.label }}</span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="margin-top:auto;display:flex;align-items:center;gap:9px;padding:10px;border-radius:9px;background:#F7F6F4">
+      <span style="width:28px;height:28px;border-radius:50%;background:#E7EAEE;display:flex;align-items:center;justify-content:center;font:700 11px Figtree;color:#4A4F55">MR</span>
+      <div style="display:flex;flex-direction:column"><span style="font:600 12.5px Figtree">Marisol Reyes</span><span style="font:400 11px Figtree;color:#6B7076">Care Aide</span></div>
+    </div>
+  </aside>
+
+  <main style="flex:1;display:flex;flex-direction:column;min-width:0">
+    <header style="height:60px;flex:none;background:#fff;border-bottom:1px solid #E6E4E0;display:flex;align-items:center;justify-content:space-between;padding:0 26px">
+      <div style="font:700 16px Figtree">My training</div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <span style="font:500 12.5px Figtree;color:#6B7076">Cedar Court · Care Aides</span>
+        <span style="width:30px;height:30px;border-radius:50%;background:#E7EAEE;display:flex;align-items:center;justify-content:center;font:700 11px Figtree;color:#4A4F55">MR</span>
+      </div>
+    </header>
+
+    <div style="flex:1;padding:26px 30px;display:flex;flex-direction:column;gap:20px;overflow:hidden">
+      <div style="display:flex;gap:14px">
+        <div style="flex:1;background:#fff;border:1px solid #E6E4E0;border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:5px">
+          <span style="font:500 12px Figtree;color:#6B7076">Up to date</span>
+          <span style="font:700 26px Figtree;color:#1F6B38">6<span style="font:600 14px Figtree;color:#98A0A8"> / 9</span></span>
+        </div>
+        <div style="flex:1;background:#fff;border:1px solid #E6E4E0;border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:5px">
+          <span style="font:500 12px Figtree;color:#6B7076">Expiring soon</span>
+          <span style="font:700 26px Figtree;color:#9C5400">1</span>
+        </div>
+        <div style="flex:1;background:#fff;border:1px solid #E6E4E0;border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:5px">
+          <span style="font:500 12px Figtree;color:#6B7076">Expired</span>
+          <span style="font:700 26px Figtree;color:#A11167">1</span>
+        </div>
+        <div style="flex:1;background:#fff;border:1px solid #E6E4E0;border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:5px">
+          <span style="font:500 12px Figtree;color:#6B7076">Not started</span>
+          <span style="font:700 26px Figtree;color:#5A6068">1</span>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="font:700 13.5px Figtree;color:#1B1D21">Needs your attention</div>
+        <sc-for list="{{ needsAction }}" as="c" hint-placeholder-count="3">
+          <div style="background:#fff;border:1px solid #E6E4E0;border-radius:12px;padding:15px 18px;display:flex;align-items:center;gap:16px">
+            <sc-if value="{{ c.over }}" hint-placeholder-val="{{ true }}"><span style="width:4px;align-self:stretch;border-radius:3px;background:#C4187F"></span></sc-if>
+            <sc-if value="{{ c.due }}" hint-placeholder-val="{{ false }}"><span style="width:4px;align-self:stretch;border-radius:3px;background:#E07B12"></span></sc-if>
+            <sc-if value="{{ c.todo }}" hint-placeholder-val="{{ false }}"><span style="width:4px;align-self:stretch;border-radius:3px;background:#98A0A8"></span></sc-if>
+            <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px">
+              <span style="font:600 14.5px Figtree">{{ c.name }}</span>
+              <span style="font:400 12.5px Figtree;color:#6B7076">{{ c.provider }} · {{ c.mins }}</span>
+            </div>
+            <sc-if value="{{ c.over }}" hint-placeholder-val="{{ true }}"><span style="display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:20px;background:#FBE8F2;color:#A11167;font:600 12px Figtree">{{ c.date }}</span></sc-if>
+            <sc-if value="{{ c.due }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:20px;background:#FDF0DF;color:#9C5400;font:600 12px Figtree">{{ c.date }}</span></sc-if>
+            <sc-if value="{{ c.todo }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:20px;background:#EDF0F3;color:#5A6068;font:600 12px Figtree">{{ c.date }}</span></sc-if>
+            <span style="padding:8px 15px;border-radius:8px;background:#0E5AA7;color:#fff;font:600 13px Figtree">Start</span>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:10px;min-height:0">
+        <div style="font:700 13.5px Figtree;color:#1B1D21">Up to date</div>
+        <div style="background:#fff;border:1px solid #E6E4E0;border-radius:12px;overflow:hidden">
+          <sc-for list="{{ doneCourses }}" as="c" hint-placeholder-count="4">
+            <div style="padding:13px 18px;display:flex;align-items:center;gap:14px;border-bottom:1px solid #F0EEEB">
+              <span style="width:18px;height:18px;border-radius:50%;background:#E9F5EC;border:1.5px solid #3E9B4E;flex:none"></span>
+              <span style="flex:1;min-width:0;font:500 13.5px Figtree;color:#4A4F55">{{ c.name }}</span>
+              <span style="font:400 12.5px Figtree;color:#6B7076">{{ c.provider }}</span>
+              <span style="font:600 12.5px Figtree;color:#1F6B38;width:150px;text-align:right">{{ c.date }}</span>
+              <span style="font:600 12.5px Figtree;color:#0E5AA7">Certificate</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</div>
+</div>
+
+<div class="dv-opt" id="1b">
+<div class="dv-olabel"><a class="dv-oid" href="#1b">1b</a>Staff dashboard — direction B: card wall with certificate slots</div>
+<div class="dv-card" style="width:1240px">
+<div style="display:flex;height:800px;background:#F7F6F4;color:#1B1D21">
+  <aside style="width:214px;flex:none;background:#fff;border-right:1px solid #E6E4E0;display:flex;flex-direction:column;padding:16px 12px;gap:20px">
+    <div style="padding:2px 8px"><img src="uploads/pasted-1785888278549-0.png" alt="New Vista" style="height:26px;width:auto"></div>
+    <div style="display:flex;flex-direction:column;gap:2px">
+      <sc-for list="{{ staffNav1 }}" as="n" hint-placeholder-count="3">
+        <div style="display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;font:500 13.5px Figtree;color:#4A4F55;position:relative">
+          <sc-if value="{{ n.active }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;inset:0;background:#EAF1F9;border-radius:8px"></span></sc-if>
+          <span style="width:15px;height:15px;border-radius:4px;background:#D6DEE7;position:relative"></span>
+          <span style="position:relative">{{ n.label }}</span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="margin-top:auto;display:flex;align-items:center;gap:9px;padding:10px;border-radius:9px;background:#F7F6F4">
+      <span style="width:28px;height:28px;border-radius:50%;background:#E7EAEE;display:flex;align-items:center;justify-content:center;font:700 11px Figtree;color:#4A4F55">MR</span>
+      <div style="display:flex;flex-direction:column"><span style="font:600 12.5px Figtree">Marisol Reyes</span><span style="font:400 11px Figtree;color:#6B7076">Care Aide</span></div>
+    </div>
+  </aside>
+
+  <main style="flex:1;display:flex;flex-direction:column;min-width:0">
+    <header style="height:60px;flex:none;background:#fff;border-bottom:1px solid #E6E4E0;display:flex;align-items:center;justify-content:space-between;padding:0 26px">
+      <div style="display:flex;align-items:center;gap:22px">
+        <span style="font:700 16px Figtree">My training</span>
+        <span style="font:600 13px Figtree;color:#0E5AA7;border-bottom:2px solid #0E5AA7;padding-bottom:19px;margin-bottom:-21px">To do</span>
+        <span style="font:500 13px Figtree;color:#6B7076">Completed</span>
+        <span style="font:500 13px Figtree;color:#6B7076">All courses</span>
+      </div>
+      <span style="width:30px;height:30px;border-radius:50%;background:#E7EAEE;display:flex;align-items:center;justify-content:center;font:700 11px Figtree;color:#4A4F55">MR</span>
+    </header>
+
+    <div style="flex:1;padding:26px 30px;display:flex;flex-direction:column;gap:22px;overflow:hidden">
+      <div style="background:#fff;border:1px solid #E6E4E0;border-radius:14px;padding:20px 24px;display:flex;align-items:center;gap:26px">
+        <div style="position:relative;width:74px;height:74px;flex:none;border-radius:50%;background:conic-gradient(#3E9B4E 0 67%,#EDEBE7 67% 100%);display:flex;align-items:center;justify-content:center">
+          <span style="width:56px;height:56px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font:700 17px Figtree">67%</span>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:4px">
+          <span style="font:700 17px Figtree">Good afternoon, Marisol</span>
+          <span style="font:400 13.5px/1.5 Figtree;color:#6B7076">Three courses need you. Safe Handling expired on 14 June — that one is holding up your record.</span>
+        </div>
+        <span style="padding:10px 18px;border-radius:9px;background:#0E5AA7;color:#fff;font:600 13.5px Figtree">Start Safe Handling</span>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+        <sc-for list="{{ needsAction }}" as="c" hint-placeholder-count="3">
+          <div style="background:#fff;border:1px solid #E6E4E0;border-radius:14px;overflow:hidden;display:flex;flex-direction:column">
+            <div style="height:104px;background:repeating-linear-gradient(135deg,#F2F0EC 0 9px,#EAE7E2 9px 18px);display:flex;align-items:center;justify-content:center;position:relative;border-bottom:1px solid #E6E4E0">
+              <span style="font:500 10.5px ui-monospace,monospace;color:#9A948B;letter-spacing:.03em">no certificate on file</span>
+              <sc-if value="{{ c.over }}" hint-placeholder-val="{{ true }}"><span style="position:absolute;top:10px;left:10px;padding:4px 10px;border-radius:20px;background:#C4187F;color:#fff;font:700 10.5px Figtree">EXPIRED</span></sc-if>
+              <sc-if value="{{ c.due }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:10px;left:10px;padding:4px 10px;border-radius:20px;background:#E07B12;color:#fff;font:700 10.5px Figtree">EXPIRES SOON</span></sc-if>
+              <sc-if value="{{ c.todo }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:10px;left:10px;padding:4px 10px;border-radius:20px;background:#5A6068;color:#fff;font:700 10.5px Figtree">NOT STARTED</span></sc-if>
+            </div>
+            <div style="padding:15px 17px 17px;display:flex;flex-direction:column;gap:5px;flex:1">
+              <span style="font:600 14.5px/1.35 Figtree">{{ c.name }}</span>
+              <span style="font:400 12.5px Figtree;color:#6B7076">{{ c.provider }} · {{ c.mins }}</span>
+              <span style="font:600 12.5px Figtree;color:#6B7076;margin-top:2px">{{ c.date }}</span>
+              <div style="margin-top:auto;padding-top:14px;display:flex;gap:8px">
+                <span style="flex:1;text-align:center;padding:9px 0;border-radius:8px;background:#0E5AA7;color:#fff;font:600 13px Figtree">Go to training</span>
+                <span style="padding:9px 13px;border-radius:8px;border:1px solid #D8D5D0;color:#4A4F55;font:600 13px Figtree">Upload</span>
+              </div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:11px;min-height:0">
+        <div style="display:flex;align-items:baseline;gap:9px"><span style="font:700 13.5px Figtree">Completed</span><span style="font:500 12.5px Figtree;color:#6B7076">6 certificates on file</span></div>
+        <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:12px">
+          <sc-for list="{{ doneCourses }}" as="c" hint-placeholder-count="6">
+            <div style="background:#fff;border:1px solid #E6E4E0;border-radius:11px;padding:11px;display:flex;flex-direction:column;gap:8px">
+              <div style="height:56px;border-radius:7px;background:#F4F7FA;border:1px solid #DCE6F0;display:flex;align-items:center;justify-content:center">
+                <span style="font:600 9.5px ui-monospace,monospace;color:#7C93AC">PDF</span>
+              </div>
+              <span style="font:600 11.5px/1.3 Figtree;color:#1B1D21">{{ c.short }}</span>
+              <span style="font:500 10.5px Figtree;color:#1F6B38">{{ c.date }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</div>
+</div>
+
+<div class="dv-opt" id="1c">
+<div class="dv-olabel"><a class="dv-oid" href="#1c">1c</a>Staff on mobile — dashboard &amp; course</div>
+<div style="display:flex;gap:20px">
+  <div class="dv-card" style="width:390px">
+    <div style="height:800px;background:#F7F6F4;display:flex;flex-direction:column;color:#1B1D21">
+      <div style="background:#fff;padding:14px 18px 0;border-bottom:1px solid #E6E4E0;display:flex;flex-direction:column;gap:14px">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <img src="uploads/pasted-1785888278549-0.png" alt="New Vista" style="height:22px;width:auto">
+          <span style="width:30px;height:30px;border-radius:50%;background:#E7EAEE;display:flex;align-items:center;justify-content:center;font:700 11px Figtree;color:#4A4F55">MR</span>
+        </div>
+        <div style="display:flex;gap:20px">
+          <span style="font:600 14px Figtree;color:#0E5AA7;padding-bottom:11px;border-bottom:2px solid #0E5AA7">To do (3)</span>
+          <span style="font:500 14px Figtree;color:#6B7076;padding-bottom:11px">Completed</span>
+        </div>
+      </div>
+      <div style="flex:1;padding:16px;display:flex;flex-direction:column;gap:12px;overflow:hidden">
+        <div style="background:#FBE8F2;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:3px">
+          <span style="font:700 13px Figtree;color:#A11167">1 course expired</span>
+          <span style="font:400 12.5px/1.45 Figtree;color:#8A2B69">Safe Handling lapsed on 14 June. Your manager has been notified.</span>
+        </div>
+        <sc-for list="{{ needsAction }}" as="c" hint-placeholder-count="3">
+          <div style="background:#fff;border:1px solid #E6E4E0;border-radius:12px;padding:15px 16px;display:flex;flex-direction:column;gap:10px">
+            <div style="display:flex;flex-direction:column;gap:4px">
+              <span style="font:600 15px/1.35 Figtree">{{ c.name }}</span>
+              <span style="font:400 12.5px Figtree;color:#6B7076">{{ c.provider }} · {{ c.mins }}</span>
+            </div>
+            <sc-if value="{{ c.over }}" hint-placeholder-val="{{ true }}"><span style="align-self:flex-start;padding:5px 11px;border-radius:20px;background:#FBE8F2;color:#A11167;font:600 12px Figtree">{{ c.date }}</span></sc-if>
+            <sc-if value="{{ c.due }}" hint-placeholder-val="{{ false }}"><span style="align-self:flex-start;padding:5px 11px;border-radius:20px;background:#FDF0DF;color:#9C5400;font:600 12px Figtree">{{ c.date }}</span></sc-if>
+            <sc-if value="{{ c.todo }}" hint-placeholder-val="{{ false }}"><span style="align-self:flex-start;padding:5px 11px;border-radius:20px;background:#EDF0F3;color:#5A6068;font:600 12px Figtree">{{ c.date }}</span></sc-if>
+            <div style="display:flex;gap:8px">
+              <span style="flex:1;text-align:center;padding:12px 0;border-radius:9px;background:#0E5AA7;color:#fff;font:600 14px Figtree">Go to training</span>
+              <span style="padding:12px 16px;border-radius:9px;border:1px solid #D8D5D0;color:#4A4F55;font:600 14px Figtree">Upload</span>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <div class="dv-card" style="width:390px">
+    <div style="height:800px;background:#fff;display:flex;flex-direction:column;color:#1B1D21">
+      <div style="padding:16px 18px;border-bottom:1px solid #E6E4E0;display:flex;align-items:center;gap:12px">
+        <span style="font:600 15px Figtree;color:#0E5AA7">Back</span>
+        <span style="font:600 15px Figtree">Safe Handling</span>
+      </div>
+      <div style="flex:1;padding:20px 18px;display:flex;flex-direction:column;gap:18px;overflow:hidden">
+        <div style="display:flex;flex-direction:column;gap:7px">
+          <span style="align-self:flex-start;padding:5px 11px;border-radius:20px;background:#FBE8F2;color:#A11167;font:600 12px Figtree">Expired 14 Jun 2026</span>
+          <span style="font:700 22px/1.25 Figtree">Safe Handling &amp; MSI Prevention</span>
+          <span style="font:400 13.5px Figtree;color:#6B7076">SafeCare BC · 3 hrs · Renews annually</span>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;gap:12px">
+            <span style="width:26px;height:26px;flex:none;border-radius:50%;background:#0E5AA7;color:#fff;display:flex;align-items:center;justify-content:center;font:700 12.5px Figtree">1</span>
+            <div style="flex:1;display:flex;flex-direction:column;gap:9px">
+              <span style="font:600 14.5px Figtree">Do the training</span>
+              <span style="font:400 13px/1.5 Figtree;color:#6B7076">Opens the SafeCare BC site. Sign in with your own SafeCare account.</span>
+              <span style="padding:13px 0;text-align:center;border-radius:9px;background:#0E5AA7;color:#fff;font:600 14px Figtree">Open SafeCare BC ↗</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:12px">
+            <span style="width:26px;height:26px;flex:none;border-radius:50%;background:#EDEBE7;color:#6B7076;display:flex;align-items:center;justify-content:center;font:700 12.5px Figtree">2</span>
+            <div style="flex:1;display:flex;flex-direction:column;gap:9px">
+              <span style="font:600 14.5px Figtree">Upload your certificate</span>
+              <div style="border:1.5px dashed #CFCBC4;border-radius:12px;background:#FAF9F7;padding:26px 16px;display:flex;flex-direction:column;align-items:center;gap:9px">
+                <span style="width:38px;height:48px;border-radius:4px;background:repeating-linear-gradient(135deg,#EFEDE9 0 7px,#E5E2DC 7px 14px);border:1px solid #DDD9D2"></span>
+                <span style="font:500 11px ui-monospace,monospace;color:#9A948B;text-align:center">certificate.pdf / photo</span>
+                <span style="padding:11px 20px;border-radius:9px;border:1px solid #D8D5D0;font:600 13.5px Figtree;color:#1B1D21">Take photo or choose file</span>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;gap:12px">
+            <span style="width:26px;height:26px;flex:none;border-radius:50%;background:#EDEBE7;color:#6B7076;display:flex;align-items:center;justify-content:center;font:700 12.5px Figtree">3</span>
+            <div style="flex:1;display:flex;flex-direction:column;gap:4px">
+              <span style="font:600 14.5px Figtree;color:#98A0A8">Marked complete</span>
+              <span style="font:400 13px/1.5 Figtree;color:#98A0A8">Happens automatically once the certificate is uploaded. Expiry will be set to 4 Aug 2027.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="dv-opt" id="1d">
+<div class="dv-olabel"><a class="dv-oid" href="#1d">1d</a>Admin — members list, comfortable density</div>
+<div class="dv-card" style="width:1240px">
+<div style="display:flex;height:800px;background:#F7F6F4;color:#1B1D21">
+  <aside style="width:214px;flex:none;background:#fff;border-right:1px solid #E6E4E0;display:flex;flex-direction:column;padding:16px 12px;gap:20px">
+    <div style="padding:2px 8px"><img src="uploads/pasted-1785888278549-0.png" alt="New Vista" style="height:26px;width:auto"></div>
+    <div style="display:flex;flex-direction:column;gap:2px">
+      <sc-for list="{{ adminMembers }}" as="n" hint-placeholder-count="7">
+        <div style="display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;font:500 13.5px Figtree;color:#4A4F55;position:relative">
+          <sc-if value="{{ n.active }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;inset:0;background:#EAF1F9;border-radius:8px"></span></sc-if>
+          <span style="width:15px;height:15px;border-radius:4px;background:#D6DEE7;position:relative"></span>
+          <span style="position:relative">{{ n.label }}</span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="margin-top:auto;display:flex;align-items:center;gap:9px;padding:10px;border-radius:9px;background:#F7F6F4">
+      <span style="width:28px;height:28px;border-radius:50%;background:#E7EAEE;display:flex;align-items:center;justify-content:center;font:700 11px Figtree;color:#4A4F55">JW</span>
+      <div style="display:flex;flex-direction:column"><span style="font:600 12.5px Figtree">Janice Whitlock</span><span style="font:400 11px Figtree;color:#6B7076">Administrator</span></div>
+    </div>
+  </aside>
+
+  <main style="flex:1;display:flex;flex-direction:column;min-width:0">
+    <header style="height:60px;flex:none;background:#fff;border-bottom:1px solid #E6E4E0;display:flex;align-items:center;justify-content:space-between;padding:0 26px">
+      <div style="display:flex;align-items:baseline;gap:10px"><span style="font:700 16px Figtree">Members</span><span style="font:500 13px Figtree;color:#6B7076">74 active · 1 invited · 3 archived</span></div>
+      <div style="display:flex;gap:10px">
+        <span style="padding:8px 14px;border-radius:8px;border:1px solid #D8D5D0;font:600 13px Figtree;color:#4A4F55">Import from spreadsheet</span>
+        <span style="padding:8px 15px;border-radius:8px;background:#0E5AA7;color:#fff;font:600 13px Figtree">+ Add member</span>
+      </div>
+    </header>
+
+    <div style="flex:1;padding:22px 26px;display:flex;flex-direction:column;gap:16px;overflow:hidden">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div style="flex:1;max-width:300px;background:#fff;border:1px solid #E6E4E0;border-radius:9px;padding:9px 13px;font:400 13px Figtree;color:#9A948B">Search members…</div>
+        <div style="display:flex;align-items:center;gap:7px;padding:9px 13px;background:#fff;border:1px solid #E6E4E0;border-radius:9px;font:500 13px Figtree;color:#4A4F55">All teams</div>
+        <div style="display:flex;align-items:center;gap:7px;padding:9px 13px;background:#EAF1F9;border:1px solid #C3D7EC;border-radius:9px;font:600 13px Figtree;color:#0E5AA7">Status: needs attention ×</div>
+        <span style="margin-left:auto;font:500 13px Figtree;color:#6B7076">Sorted by name</span>
+      </div>
+
+      <div style="background:#fff;border:1px solid #E6E4E0;border-radius:12px;overflow:hidden;display:flex;flex-direction:column">
+        <div style="display:flex;align-items:center;gap:16px;padding:11px 18px;background:#FAF9F7;border-bottom:1px solid #E6E4E0;font:600 11.5px Figtree;color:#6B7076;letter-spacing:.04em;text-transform:uppercase">
+          <span style="width:22px"></span>
+          <span style="flex:1">Member</span>
+          <span style="width:150px">Team</span>
+          <span style="width:170px">Training record</span>
+          <span style="width:230px">Status</span>
+          <span style="width:70px;text-align:right">Actions</span>
+        </div>
+        <sc-for list="{{ members }}" as="m" hint-placeholder-count="10">
+          <div style="display:flex;align-items:center;gap:16px;padding:13px 18px;border-bottom:1px solid #F2F0EC">
+            <span style="width:22px;height:22px;flex:none;border-radius:5px;border:1.5px solid #D8D5D0"></span>
+            <div style="flex:1;min-width:0;display:flex;align-items:center;gap:11px">
+              <span style="width:32px;height:32px;flex:none;border-radius:50%;background:#E7EAEE;display:flex;align-items:center;justify-content:center;font:700 11.5px Figtree;color:#4A4F55">{{ m.i }}</span>
+              <div style="display:flex;flex-direction:column;min-width:0">
+                <span style="font:600 13.5px Figtree">{{ m.n }}</span>
+                <span style="font:400 12px Figtree;color:#6B7076">{{ m.r }}</span>
+              </div>
+            </div>
+            <span style="width:150px"><span style="padding:4px 10px;border-radius:6px;background:#F2F0EC;font:500 12px Figtree;color:#4A4F55">{{ m.t }}</span></span>
+            <div style="width:170px;display:flex;flex-direction:column;gap:5px">
+              <span style="font:600 12.5px Figtree;color:#4A4F55">{{ m.done }} of {{ m.tot }} current</span>
+              <span style="height:5px;border-radius:3px;background:#EDEBE7;display:block;overflow:hidden"><span style="display:block;height:5px;border-radius:3px;background:#3E9B4E;width:{{ m.pct }}"></span></span>
+            </div>
+            <div style="width:230px;display:flex;flex-direction:column;gap:3px">
+              <sc-if value="{{ m.ok }}" hint-placeholder-val="{{ true }}"><span style="align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:20px;background:#E9F5EC;color:#1F6B38;font:600 11.5px Figtree"><span style="width:6px;height:6px;border-radius:50%;background:#3E9B4E"></span>Up to date</span></sc-if>
+              <sc-if value="{{ m.due }}" hint-placeholder-val="{{ false }}"><span style="align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:20px;background:#FDF0DF;color:#9C5400;font:600 11.5px Figtree"><span style="width:6px;height:6px;border-radius:50%;background:#E07B12"></span>Expiring</span></sc-if>
+              <sc-if value="{{ m.over }}" hint-placeholder-val="{{ false }}"><span style="align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:20px;background:#FBE8F2;color:#A11167;font:600 11.5px Figtree"><span style="width:6px;height:6px;border-radius:50%;background:#C4187F"></span>Expired</span></sc-if>
+              <sc-if value="{{ m.todo }}" hint-placeholder-val="{{ false }}"><span style="align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:20px;background:#EDF0F3;color:#5A6068;font:600 11.5px Figtree"><span style="width:6px;height:6px;border-radius:50%;background:#98A0A8"></span>Not started</span></sc-if>
+              <sc-if value="{{ m.inv }}" hint-placeholder-val="{{ false }}"><span style="align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:20px;background:#E4F4FA;color:#0B6C89;font:600 11.5px Figtree"><span style="width:6px;height:6px;border-radius:50%;background:#33AFD3"></span>Invited</span></sc-if>
+              <span style="font:400 11.5px Figtree;color:#8A8F95">{{ m.note }}</span>
+            </div>
+            <div style="width:70px;display:flex;justify-content:flex-end;gap:9px">
+              <span style="font:600 12.5px Figtree;color:#0E5AA7">Nudge</span>
+              <span style="font:700 14px Figtree;color:#9A948B">···</span>
+            </div>
+          </div>
+        </sc-for>
+        <div style="padding:12px 18px;display:flex;align-items:center;justify-content:space-between;background:#FAF9F7">
+          <span style="font:500 12.5px Figtree;color:#6B7076">Showing 10 of 74</span>
+          <div style="display:flex;gap:6px">
+            <span style="padding:5px 11px;border-radius:7px;border:1px solid #E6E4E0;background:#fff;font:600 12.5px Figtree;color:#4A4F55">Previous</span>
+            <span style="padding:5px 11px;border-radius:7px;border:1px solid #E6E4E0;background:#fff;font:600 12.5px Figtree;color:#4A4F55">Next</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:14px;padding:12px 18px;background:#1B1D21;border-radius:11px;color:#fff">
+        <span style="font:600 13px Figtree">3 selected</span>
+        <span style="width:1px;height:18px;background:rgba(255,255,255,.2)"></span>
+        <span style="font:600 13px Figtree">Assign courses</span>
+        <span style="font:600 13px Figtree">Move to team</span>
+        <span style="font:600 13px Figtree">Send reminder</span>
+        <span style="margin-left:auto;font:600 13px Figtree;color:#F4A0CE">Archive</span>
+      </div>
+    </div>
+  </main>
+</div>
+</div>
+</div>
+
+<div class="dv-opt" id="1e">
+<div class="dv-olabel"><a class="dv-oid" href="#1e">1e</a>Admin — members list, compliance matrix (dense)</div>
+<div class="dv-card" style="width:1240px">
+<div style="display:flex;height:800px;background:#F7F6F4;color:#1B1D21">
+  <aside style="width:214px;flex:none;background:#fff;border-right:1px solid #E6E4E0;display:flex;flex-direction:column;padding:16px 12px;gap:20px">
+    <div style="padding:2px 8px"><img src="uploads/pasted-1785888278549-0.png" alt="New Vista" style="height:26px;width:auto"></div>
+    <div style="display:flex;flex-direction:column;gap:2px">
+      <sc-for list="{{ adminMembers }}" as="n" hint-placeholder-count="7">
+        <div style="display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;font:500 13.5px Figtree;color:#4A4F55;position:relative">
+          <sc-if value="{{ n.active }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;inset:0;background:#EAF1F9;border-radius:8px"></span></sc-if>
+          <span style="width:15px;height:15px;border-radius:4px;background:#D6DEE7;position:relative"></span>
+          <span style="position:relative">{{ n.label }}</span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="margin-top:auto;display:flex;align-items:center;gap:9px;padding:10px;border-radius:9px;background:#F7F6F4">
+      <span style="width:28px;height:28px;border-radius:50%;background:#E7EAEE;display:flex;align-items:center;justify-content:center;font:700 11px Figtree;color:#4A4F55">JW</span>
+      <div style="display:flex;flex-direction:column"><span style="font:600 12.5px Figtree">Janice Whitlock</span><span style="font:400 11px Figtree;color:#6B7076">Administrator</span></div>
+    </div>
+  </aside>
+
+  <main style="flex:1;display:flex;flex-direction:column;min-width:0">
+    <header style="height:60px;flex:none;background:#fff;border-bottom:1px solid #E6E4E0;display:flex;align-items:center;justify-content:space-between;padding:0 26px">
+      <div style="display:flex;align-items:center;gap:22px">
+        <span style="font:700 16px Figtree">Members</span>
+        <span style="font:500 13px Figtree;color:#6B7076">List</span>
+        <span style="font:600 13px Figtree;color:#0E5AA7;border-bottom:2px solid #0E5AA7;padding-bottom:19px;margin-bottom:-21px">Matrix</span>
+      </div>
+      <div style="display:flex;gap:10px">
+        <span style="padding:8px 14px;border-radius:8px;border:1px solid #D8D5D0;font:600 13px Figtree;color:#4A4F55">Export CSV</span>
+        <span style="padding:8px 15px;border-radius:8px;background:#0E5AA7;color:#fff;font:600 13px Figtree">+ Add member</span>
+      </div>
+    </header>
+
+    <div style="flex:1;padding:22px 26px;display:flex;flex-direction:column;gap:14px;overflow:hidden">
+      <div style="display:flex;align-items:center;gap:16px">
+        <div style="display:flex;align-items:center;gap:7px;padding:8px 13px;background:#fff;border:1px solid #E6E4E0;border-radius:9px;font:500 13px Figtree;color:#4A4F55">Team: Care Aides</div>
+        <div style="display:flex;align-items:center;gap:14px;margin-left:auto;font:500 12px Figtree;color:#6B7076">
+          <span style="display:inline-flex;align-items:center;gap:6px"><span style="width:11px;height:11px;border-radius:3px;background:#3E9B4E"></span>Valid</span>
+          <span style="display:inline-flex;align-items:center;gap:6px"><span style="width:11px;height:11px;border-radius:3px;background:#E07B12"></span>Expiring</span>
+          <span style="display:inline-flex;align-items:center;gap:6px"><span style="width:11px;height:11px;border-radius:3px;background:#C4187F"></span>Expired</span>
+          <span style="display:inline-flex;align-items:center;gap:6px"><span style="width:11px;height:11px;border-radius:3px;background:#E4E1DC"></span>Not started</span>
+          <span style="display:inline-flex;align-items:center;gap:6px"><span style="width:11px;height:11px;border-radius:3px;background:#FAF9F7;border:1px dashed #D8D5D0"></span>Not assigned</span>
+        </div>
+      </div>
+
+      <div style="background:#fff;border:1px solid #E6E4E0;border-radius:12px;overflow:hidden">
+        <div style="display:flex;align-items:flex-end;padding:0 16px;background:#FAF9F7;border-bottom:1px solid #E6E4E0;height:88px">
+          <span style="width:210px;font:600 11.5px Figtree;color:#6B7076;letter-spacing:.04em;text-transform:uppercase;padding-bottom:11px">Member</span>
+          <sc-for list="{{ matrixCols }}" as="c" hint-placeholder-count="12">
+            <span style="flex:1;font:600 11px Figtree;color:#6B7076;writing-mode:vertical-rl;transform:rotate(180deg);height:66px;display:flex;align-items:flex-start;justify-content:flex-end;padding-bottom:6px">{{ c }}</span>
+          </sc-for>
+          <span style="width:74px;font:600 11.5px Figtree;color:#6B7076;letter-spacing:.04em;text-transform:uppercase;padding-bottom:11px;text-align:right">Score</span>
+        </div>
+        <sc-for list="{{ matrixRows }}" as="r" hint-placeholder-count="10">
+          <div style="display:flex;align-items:center;padding:0 16px;height:46px;border-bottom:1px solid #F2F0EC">
+            <div style="width:210px;display:flex;align-items:center;gap:10px;min-width:0">
+              <span style="width:26px;height:26px;flex:none;border-radius:50%;background:#E7EAEE;display:flex;align-items:center;justify-content:center;font:700 10.5px Figtree;color:#4A4F55">{{ r.i }}</span>
+              <span style="font:600 13px Figtree;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.n }}</span>
+            </div>
+            <sc-for list="{{ r.cells }}" as="v" hint-placeholder-count="12">
+              <span style="flex:1;display:flex;justify-content:center">
+                <sc-if value="{{ v.ok }}" hint-placeholder-val="{{ true }}"><span style="width:20px;height:20px;border-radius:5px;background:#3E9B4E"></span></sc-if>
+                <sc-if value="{{ v.due }}" hint-placeholder-val="{{ false }}"><span style="width:20px;height:20px;border-radius:5px;background:#E07B12"></span></sc-if>
+                <sc-if value="{{ v.over }}" hint-placeholder-val="{{ false }}"><span style="width:20px;height:20px;border-radius:5px;background:#C4187F"></span></sc-if>
+                <sc-if value="{{ v.todo }}" hint-placeholder-val="{{ false }}"><span style="width:20px;height:20px;border-radius:5px;background:#E4E1DC"></span></sc-if>
+                <sc-if value="{{ v.na }}" hint-placeholder-val="{{ false }}"><span style="width:20px;height:20px;border-radius:5px;background:#FAF9F7;border:1px dashed #DDD9D2"></span></sc-if>
+              </span>
+            </sc-for>
+            <span style="width:74px;text-align:right;font:700 13px Figtree;color:#4A4F55">{{ r.score }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="font:400 12.5px/1.6 Figtree;color:#6B7076;max-width:640px">The matrix is the view a manager screenshots for an inspection. Click any square to open that person's course record, upload a certificate on their behalf, or unassign it.</div>
+    </div>
+  </main>
+</div>
+</div>
+</div>
+
+<div class="dv-opt" id="1f">
+<div class="dv-olabel"><a class="dv-oid" href="#1f">1f</a>Admin — invite a new member</div>
+<div class="dv-card" style="width:620px;padding:0">
+<div style="background:#fff;display:flex;flex-direction:column;color:#1B1D21">
+  <div style="padding:22px 26px 18px;border-bottom:1px solid #E6E4E0;display:flex;align-items:flex-start;justify-content:space-between">
+    <div style="display:flex;flex-direction:column;gap:4px">
+      <span style="font:700 18px Figtree">Add a member</span>
+      <span style="font:400 13px Figtree;color:#6B7076">They'll get an email invite and set their own password.</span>
+    </div>
+    <span style="font:400 20px Figtree;color:#9A948B">×</span>
+  </div>
+
+  <div style="padding:22px 26px;display:flex;flex-direction:column;gap:18px">
+    <div style="display:flex;gap:14px">
+      <div style="flex:1;display:flex;flex-direction:column;gap:6px">
+        <span style="font:600 12.5px Figtree;color:#4A4F55">Full name</span>
+        <div style="border:1px solid #D8D5D0;border-radius:9px;padding:10px 13px;font:400 13.5px Figtree">Priya Raman</div>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:6px">
+        <span style="font:600 12.5px Figtree;color:#4A4F55">Work email</span>
+        <div style="border:1px solid #D8D5D0;border-radius:9px;padding:10px 13px;font:400 13.5px Figtree">p.raman@newvista.ca</div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:14px">
+      <div style="flex:1;display:flex;flex-direction:column;gap:6px">
+        <span style="font:600 12.5px Figtree;color:#4A4F55">Team / role</span>
+        <div style="border:1px solid #D8D5D0;border-radius:9px;padding:10px 13px;font:400 13.5px Figtree;display:flex;justify-content:space-between">Care Aides<span style="color:#9A948B">▾</span></div>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:6px">
+        <span style="font:600 12.5px Figtree;color:#4A4F55">Start date</span>
+        <div style="border:1px solid #D8D5D0;border-radius:9px;padding:10px 13px;font:400 13.5px Figtree">18 Aug 2026</div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <span style="font:600 12.5px Figtree;color:#4A4F55">Permission level</span>
+      <div style="display:flex;gap:8px">
+        <span style="flex:1;text-align:center;padding:9px 0;border-radius:8px;background:#EAF1F9;border:1px solid #0E5AA7;font:600 13px Figtree;color:#0E5AA7">Staff</span>
+        <span style="flex:1;text-align:center;padding:9px 0;border-radius:8px;border:1px solid #D8D5D0;font:600 13px Figtree;color:#6B7076">Team lead</span>
+        <span style="flex:1;text-align:center;padding:9px 0;border-radius:8px;border:1px solid #D8D5D0;font:600 13px Figtree;color:#6B7076">Administrator</span>
+      </div>
+    </div>
+
+    <div style="border:1px solid #E6E4E0;border-radius:11px;overflow:hidden">
+      <div style="padding:13px 16px;background:#FAF9F7;border-bottom:1px solid #E6E4E0;display:flex;align-items:center;gap:11px">
+        <span style="width:18px;height:18px;border-radius:5px;background:#0E5AA7;display:flex;align-items:center;justify-content:center;color:#fff;font:700 11px Figtree">✓</span>
+        <span style="font:600 13px Figtree">Assign the 9 courses required for Care Aides</span>
+      </div>
+      <div style="padding:12px 16px;display:flex;flex-wrap:wrap;gap:7px">
+        <sc-for list="{{ careAideCourses }}" as="c" hint-placeholder-count="9">
+          <span style="padding:5px 10px;border-radius:6px;background:#F2F0EC;font:500 12px Figtree;color:#4A4F55">{{ c }}</span>
+        </sc-for>
+        <span style="padding:5px 10px;border-radius:6px;border:1px dashed #CFCBC4;font:600 12px Figtree;color:#0E5AA7">+ Add another course</span>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <span style="font:600 12.5px Figtree;color:#4A4F55">Note in the invite email <span style="font-weight:400;color:#9A948B">(optional)</span></span>
+      <div style="border:1px solid #D8D5D0;border-radius:9px;padding:11px 13px;font:400 13.5px/1.5 Figtree;color:#9A948B;min-height:52px">Welcome to New Vista. Please finish Violence Prevention before your first shift.</div>
+    </div>
+  </div>
+
+  <div style="padding:16px 26px;border-top:1px solid #E6E4E0;background:#FAF9F7;display:flex;align-items:center;justify-content:space-between">
+    <span style="font:400 12.5px Figtree;color:#6B7076">Invite expires in 14 days</span>
+    <div style="display:flex;gap:10px">
+      <span style="padding:9px 16px;border-radius:8px;border:1px solid #D8D5D0;font:600 13px Figtree;color:#4A4F55">Cancel</span>
+      <span style="padding:9px 18px;border-radius:8px;background:#0E5AA7;color:#fff;font:600 13px Figtree">Send invite</span>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+
+<div class="dv-opt" id="1g">
+<div class="dv-olabel"><a class="dv-oid" href="#1g">1g</a>Admin — one member's record</div>
+<div class="dv-card" style="width:1240px">
+<div style="display:flex;height:800px;background:#F7F6F4;color:#1B1D21">
+  <aside style="width:214px;flex:none;background:#fff;border-right:1px solid #E6E4E0;display:flex;flex-direction:column;padding:16px 12px;gap:20px">
+    <div style="padding:2px 8px"><img src="uploads/pasted-1785888278549-0.png" alt="New Vista" style="height:26px;width:auto"></div>
+    <div style="display:flex;flex-direction:column;gap:2px">
+      <sc-for list="{{ adminMembers }}" as="n" hint-placeholder-count="7">
+        <div style="display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;font:500 13.5px Figtree;color:#4A4F55;position:relative">
+          <sc-if value="{{ n.active }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;inset:0;background:#EAF1F9;border-radius:8px"></span></sc-if>
+          <span style="width:15px;height:15px;border-radius:4px;background:#D6DEE7;position:relative"></span>
+          <span style="position:relative">{{ n.label }}</span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="margin-top:auto;display:flex;align-items:center;gap:9px;padding:10px;border-radius:9px;background:#F7F6F4">
+      <span style="width:28px;height:28px;border-radius:50%;background:#E7EAEE;display:flex;align-items:center;justify-content:center;font:700 11px Figtree;color:#4A4F55">JW</span>
+      <div style="display:flex;flex-direction:column"><span style="font:600 12.5px Figtree">Janice Whitlock</span><span style="font:400 11px Figtree;color:#6B7076">Administrator</span></div>
+    </div>
+  </aside>
+
+  <main style="flex:1;display:flex;flex-direction:column;min-width:0">
+    <header style="height:60px;flex:none;background:#fff;border-bottom:1px solid #E6E4E0;display:flex;align-items:center;gap:9px;padding:0 26px">
+      <span style="font:500 13.5px Figtree;color:#0E5AA7">Members</span>
+      <span style="font:400 13.5px Figtree;color:#B5B0A8">/</span>
+      <span style="font:700 15px Figtree">Marisol Reyes</span>
+    </header>
+
+    <div style="flex:1;display:flex;min-width:0">
+      <div style="flex:1;padding:24px 26px;display:flex;flex-direction:column;gap:18px;overflow:hidden;min-width:0">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <div style="display:flex;align-items:center;gap:14px">
+            <span style="width:52px;height:52px;border-radius:50%;background:#E7EAEE;display:flex;align-items:center;justify-content:center;font:700 17px Figtree;color:#4A4F55">MR</span>
+            <div style="display:flex;flex-direction:column;gap:3px">
+              <span style="font:700 20px Figtree">Marisol Reyes</span>
+              <span style="font:400 13px Figtree;color:#6B7076">Care Aide · Care Aides · m.reyes@newvista.ca</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:9px">
+            <span style="padding:9px 15px;border-radius:8px;border:1px solid #D8D5D0;font:600 13px Figtree;color:#4A4F55">Send reminder</span>
+            <span style="padding:9px 15px;border-radius:8px;background:#0E5AA7;color:#fff;font:600 13px Figtree">Assign courses</span>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:10px;min-height:0">
+          <div style="display:flex;align-items:baseline;gap:10px">
+            <span style="font:700 13.5px Figtree">Assigned courses</span>
+            <span style="font:500 12.5px Figtree;color:#6B7076">9 assigned · 6 current</span>
+          </div>
+          <div style="background:#fff;border:1px solid #E6E4E0;border-radius:12px;overflow:hidden">
+            <sc-for list="{{ memberCourses }}" as="c" hint-placeholder-count="9">
+              <div style="display:flex;align-items:center;gap:14px;padding:13px 17px;border-bottom:1px solid #F2F0EC">
+                <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px">
+                  <span style="font:600 13.5px Figtree">{{ c.n }}</span>
+                  <span style="font:400 12px Figtree;color:#6B7076">{{ c.p }} · {{ c.src }}</span>
+                </div>
+                <span style="width:120px;font:500 12.5px Figtree;color:#6B7076">{{ c.completed }}</span>
+                <div style="width:170px">
+                  <sc-if value="{{ c.ok }}" hint-placeholder-val="{{ true }}"><span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:20px;background:#E9F5EC;color:#1F6B38;font:600 11.5px Figtree"><span style="width:6px;height:6px;border-radius:50%;background:#3E9B4E"></span>{{ c.status }}</span></sc-if>
+                  <sc-if value="{{ c.due }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:20px;background:#FDF0DF;color:#9C5400;font:600 11.5px Figtree"><span style="width:6px;height:6px;border-radius:50%;background:#E07B12"></span>{{ c.status }}</span></sc-if>
+                  <sc-if value="{{ c.over }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:20px;background:#FBE8F2;color:#A11167;font:600 11.5px Figtree"><span style="width:6px;height:6px;border-radius:50%;background:#C4187F"></span>{{ c.status }}</span></sc-if>
+                  <sc-if value="{{ c.todo }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:20px;background:#EDF0F3;color:#5A6068;font:600 11.5px Figtree"><span style="width:6px;height:6px;border-radius:50%;background:#98A0A8"></span>{{ c.status }}</span></sc-if>
+                </div>
+                <div style="width:120px;display:flex;justify-content:flex-end;gap:11px">
+                  <sc-if value="{{ c.cert }}" hint-placeholder-val="{{ true }}"><span style="font:600 12.5px Figtree;color:#0E5AA7">Certificate</span></sc-if>
+                  <span style="font:700 14px Figtree;color:#9A948B">···</span>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+
+      <div style="width:300px;flex:none;border-left:1px solid #E6E4E0;background:#fff;padding:24px 22px;display:flex;flex-direction:column;gap:22px">
+        <div style="display:flex;flex-direction:column;gap:9px">
+          <span style="font:700 12.5px Figtree;color:#6B7076;letter-spacing:.04em;text-transform:uppercase">Record</span>
+          <div style="display:flex;justify-content:space-between;font:500 13px Figtree"><span style="color:#6B7076">Started</span><span>4 Feb 2023</span></div>
+          <div style="display:flex;justify-content:space-between;font:500 13px Figtree"><span style="color:#6B7076">Last sign-in</span><span>2 Aug 2026</span></div>
+          <div style="display:flex;justify-content:space-between;font:500 13px Figtree"><span style="color:#6B7076">Permission</span><span>Staff</span></div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <span style="font:700 12.5px Figtree;color:#6B7076;letter-spacing:.04em;text-transform:uppercase">Activity</span>
+          <sc-for list="{{ activity }}" as="a" hint-placeholder-count="5">
+            <div style="display:flex;gap:10px">
+              <span style="width:7px;height:7px;border-radius:50%;background:#D6DEE7;margin-top:6px;flex:none"></span>
+              <div style="display:flex;flex-direction:column;gap:1px">
+                <span style="font:500 12.5px/1.45 Figtree;color:#4A4F55">{{ a.t }}</span>
+                <span style="font:400 11.5px Figtree;color:#9A948B">{{ a.d }}</span>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+
+        <div style="margin-top:auto;padding-top:18px;border-top:1px solid #E6E4E0;display:flex;flex-direction:column;gap:9px">
+          <span style="font:700 12.5px Figtree;color:#6B7076;letter-spacing:.04em;text-transform:uppercase">Leaving</span>
+          <span style="font:400 12.5px/1.55 Figtree;color:#6B7076">Archiving keeps the training record for inspections but removes access and stops all reminder emails.</span>
+          <span style="align-self:flex-start;padding:8px 14px;border-radius:8px;border:1px solid #E7BEDA;color:#A11167;font:600 12.5px Figtree">Archive member</span>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</div>
+</div>
+
+<div class="dv-opt" id="1h">
+<div class="dv-olabel"><a class="dv-oid" href="#1h">1h</a>Admin — teams, with the role's default course set</div>
+<div class="dv-card" style="width:1240px">
+<div style="display:flex;height:800px;background:#F7F6F4;color:#1B1D21">
+  <aside style="width:214px;flex:none;background:#fff;border-right:1px solid #E6E4E0;display:flex;flex-direction:column;padding:16px 12px;gap:20px">
+    <div style="padding:2px 8px"><img src="uploads/pasted-1785888278549-0.png" alt="New Vista" style="height:26px;width:auto"></div>
+    <div style="display:flex;flex-direction:column;gap:2px">
+      <sc-for list="{{ adminTeams }}" as="n" hint-placeholder-count="7">
+        <div style="display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;font:500 13.5px Figtree;color:#4A4F55;position:relative">
+          <sc-if value="{{ n.active }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;inset:0;background:#EAF1F9;border-radius:8px"></span></sc-if>
+          <span style="width:15px;height:15px;border-radius:4px;background:#D6DEE7;position:relative"></span>
+          <span style="position:relative">{{ n.label }}</span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="margin-top:auto;display:flex;align-items:center;gap:9px;padding:10px;border-radius:9px;background:#F7F6F4">
+      <span style="width:28px;height:28px;border-radius:50%;background:#E7EAEE;display:flex;align-items:center;justify-content:center;font:700 11px Figtree;color:#4A4F55">JW</span>
+      <div style="display:flex;flex-direction:column"><span style="font:600 12.5px Figtree">Janice Whitlock</span><span style="font:400 11px Figtree;color:#6B7076">Administrator</span></div>
+    </div>
+  </aside>
+
+  <main style="flex:1;display:flex;flex-direction:column;min-width:0">
+    <header style="height:60px;flex:none;background:#fff;border-bottom:1px solid #E6E4E0;display:flex;align-items:center;justify-content:space-between;padding:0 26px">
+      <div style="display:flex;align-items:baseline;gap:10px"><span style="font:700 16px Figtree">Teams</span><span style="font:500 13px Figtree;color:#6B7076">8 roles · 74 people</span></div>
+      <span style="padding:8px 15px;border-radius:8px;background:#0E5AA7;color:#fff;font:600 13px Figtree">+ New team</span>
+    </header>
+
+    <div style="flex:1;display:flex;min-width:0">
+      <div style="width:340px;flex:none;border-right:1px solid #E6E4E0;background:#fff;display:flex;flex-direction:column;overflow:hidden">
+        <sc-for list="{{ teams }}" as="t" hint-placeholder-count="8">
+          <div style="padding:15px 20px;border-bottom:1px solid #F2F0EC;display:flex;flex-direction:column;gap:8px;position:relative">
+            <sc-if value="{{ t.sel }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;left:0;top:0;bottom:0;width:3px;background:#0E5AA7"></span></sc-if>
+            <div style="display:flex;align-items:baseline;justify-content:space-between">
+              <span style="font:600 14px Figtree">{{ t.n }}</span>
+              <span style="font:600 12.5px Figtree;color:#6B7076">{{ t.c }} people</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="flex:1;height:5px;border-radius:3px;background:#EDEBE7;display:block;overflow:hidden"><span style="display:block;height:5px;border-radius:3px;background:#3E9B4E;width:{{ t.pct }}"></span></span>
+              <span style="font:600 12px Figtree;color:#4A4F55;width:34px;text-align:right">{{ t.comp }}%</span>
+            </div>
+            <span style="font:400 11.5px Figtree;color:#9A948B">{{ t.courses }} required courses</span>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="flex:1;padding:24px 26px;display:flex;flex-direction:column;gap:20px;overflow:hidden;min-width:0">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between">
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <span style="font:700 20px Figtree">Care Aides</span>
+            <span style="font:400 13px Figtree;color:#6B7076">28 people · 9 required courses · 86% of the team fully current</span>
+          </div>
+          <span style="padding:9px 15px;border-radius:8px;border:1px solid #D8D5D0;font:600 13px Figtree;color:#4A4F55">Team settings</span>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:11px">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <span style="font:700 13.5px Figtree">Required courses for this role</span>
+            <span style="font:600 13px Figtree;color:#0E5AA7">+ Add course to team</span>
+          </div>
+          <div style="background:#fff;border:1px solid #E6E4E0;border-radius:12px;overflow:hidden">
+            <sc-for list="{{ teamCourses }}" as="c" hint-placeholder-count="9">
+              <div style="display:flex;align-items:center;gap:14px;padding:12px 17px;border-bottom:1px solid #F2F0EC">
+                <span style="flex:1;min-width:0;font:600 13.5px Figtree">{{ c.n }}</span>
+                <span style="width:190px;font:400 12.5px Figtree;color:#6B7076">{{ c.r }}</span>
+                <span style="width:110px;font:500 12.5px Figtree;color:#4A4F55">{{ c.cur }} of 28 current</span>
+                <span style="width:70px;text-align:right;font:600 12.5px Figtree;color:#A11167">Remove</span>
+              </div>
+            </sc-for>
+          </div>
+          <div style="display:flex;align-items:center;gap:11px;padding:13px 16px;background:#EAF1F9;border:1px solid #C3D7EC;border-radius:11px">
+            <span style="width:18px;height:18px;border-radius:5px;background:#0E5AA7;display:flex;align-items:center;justify-content:center;color:#fff;font:700 11px Figtree">✓</span>
+            <span style="font:500 13px/1.5 Figtree;color:#134C82">Anyone added to Care Aides is automatically assigned these 9 courses. Removing a course from the team leaves existing certificates intact but stops future renewals.</span>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:11px;min-height:0">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <span style="font:700 13.5px Figtree">People in this team</span>
+            <span style="font:600 13px Figtree;color:#0E5AA7">View all 28</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:9px">
+            <sc-for list="{{ teamPeople }}" as="p" hint-placeholder-count="10">
+              <div style="display:flex;align-items:center;gap:9px;padding:7px 13px 7px 8px;background:#fff;border:1px solid #E6E4E0;border-radius:22px">
+                <span style="width:26px;height:26px;border-radius:50%;background:#E7EAEE;display:flex;align-items:center;justify-content:center;font:700 10.5px Figtree;color:#4A4F55">{{ p.i }}</span>
+                <span style="font:500 13px Figtree">{{ p.n }}</span>
+                <sc-if value="{{ p.ok }}" hint-placeholder-val="{{ true }}"><span style="width:8px;height:8px;border-radius:50%;background:#3E9B4E"></span></sc-if>
+                <sc-if value="{{ p.due }}" hint-placeholder-val="{{ false }}"><span style="width:8px;height:8px;border-radius:50%;background:#E07B12"></span></sc-if>
+                <sc-if value="{{ p.over }}" hint-placeholder-val="{{ false }}"><span style="width:8px;height:8px;border-radius:50%;background:#C4187F"></span></sc-if>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</div>
+</div>
+
+<div class="dv-opt" id="1i">
+<div class="dv-olabel"><a class="dv-oid" href="#1i">1i</a>Staff — course detail, upload treatment A: three steps</div>
+<div class="dv-card" style="width:1240px">
+<div style="display:flex;height:800px;background:#F7F6F4;color:#1B1D21">
+  <aside style="width:214px;flex:none;background:#fff;border-right:1px solid #E6E4E0;display:flex;flex-direction:column;padding:16px 12px;gap:20px">
+    <div style="padding:2px 8px"><img src="uploads/pasted-1785888278549-0.png" alt="New Vista" style="height:26px;width:auto"></div>
+    <div style="display:flex;flex-direction:column;gap:2px">
+      <sc-for list="{{ staffNav1 }}" as="n" hint-placeholder-count="3">
+        <div style="display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;font:500 13.5px Figtree;color:#4A4F55;position:relative">
+          <sc-if value="{{ n.active }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;inset:0;background:#EAF1F9;border-radius:8px"></span></sc-if>
+          <span style="width:15px;height:15px;border-radius:4px;background:#D6DEE7;position:relative"></span>
+          <span style="position:relative">{{ n.label }}</span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="margin-top:auto;display:flex;align-items:center;gap:9px;padding:10px;border-radius:9px;background:#F7F6F4">
+      <span style="width:28px;height:28px;border-radius:50%;background:#E7EAEE;display:flex;align-items:center;justify-content:center;font:700 11px Figtree;color:#4A4F55">MR</span>
+      <div style="display:flex;flex-direction:column"><span style="font:600 12.5px Figtree">Marisol Reyes</span><span style="font:400 11px Figtree;color:#6B7076">Care Aide</span></div>
+    </div>
+  </aside>
+
+  <main style="flex:1;display:flex;flex-direction:column;min-width:0">
+    <header style="height:60px;flex:none;background:#fff;border-bottom:1px solid #E6E4E0;display:flex;align-items:center;gap:9px;padding:0 26px">
+      <span style="font:500 13.5px Figtree;color:#0E5AA7">My training</span>
+      <span style="font:400 13.5px Figtree;color:#B5B0A8">/</span>
+      <span style="font:700 15px Figtree">Safe Handling &amp; MSI Prevention</span>
+    </header>
+
+    <div style="flex:1;padding:28px 34px;display:flex;gap:30px;overflow:hidden">
+      <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:24px">
+        <div style="display:flex;flex-direction:column;gap:9px">
+          <span style="align-self:flex-start;display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:20px;background:#FBE8F2;color:#A11167;font:600 12.5px Figtree"><span style="width:7px;height:7px;border-radius:50%;background:#C4187F"></span>Expired 14 June 2026</span>
+          <span style="font:700 27px/1.2 Figtree">Safe Handling &amp; MSI Prevention</span>
+          <span style="font:400 14px/1.6 Figtree;color:#6B7076;max-width:560px">Leading practices for preventing overexertion injuries while providing care. Required annually for everyone giving direct resident care.</span>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:0">
+          <div style="display:flex;gap:16px">
+            <div style="display:flex;flex-direction:column;align-items:center;flex:none">
+              <span style="width:30px;height:30px;border-radius:50%;background:#0E5AA7;color:#fff;display:flex;align-items:center;justify-content:center;font:700 13.5px Figtree">1</span>
+              <span style="flex:1;width:2px;background:#E6E4E0;margin:6px 0"></span>
+            </div>
+            <div style="flex:1;padding-bottom:26px;display:flex;flex-direction:column;gap:10px">
+              <span style="font:700 16px Figtree">Do the training</span>
+              <span style="font:400 13.5px/1.6 Figtree;color:#6B7076;max-width:520px">This course is delivered on the SafeCare BC site. Sign in with your own SafeCare BC account — if you don't have one, use the "create account" link and register with your New Vista email.</span>
+              <div style="display:flex;align-items:center;gap:12px">
+                <span style="padding:11px 20px;border-radius:9px;background:#0E5AA7;color:#fff;font:600 14px Figtree">Open SafeCare BC ↗</span>
+                <span style="font:400 12.5px Figtree;color:#9A948B">Opens in a new tab · about 3 hours</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:16px">
+            <div style="display:flex;flex-direction:column;align-items:center;flex:none">
+              <span style="width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid #0E5AA7;color:#0E5AA7;display:flex;align-items:center;justify-content:center;font:700 13.5px Figtree">2</span>
+              <span style="flex:1;width:2px;background:#E6E4E0;margin:6px 0"></span>
+            </div>
+            <div style="flex:1;padding-bottom:26px;display:flex;flex-direction:column;gap:11px">
+              <span style="font:700 16px Figtree">Upload your certificate</span>
+              <span style="font:400 13.5px/1.6 Figtree;color:#6B7076;max-width:520px">A PDF or a clear photo is fine. We keep it on your record so you never have to find it again.</span>
+              <div style="border:1.5px dashed #CFCBC4;border-radius:14px;background:#FAF9F7;padding:34px;display:flex;align-items:center;gap:24px;max-width:560px">
+                <div style="width:74px;height:94px;flex:none;border-radius:6px;background:repeating-linear-gradient(135deg,#EFEDE9 0 8px,#E5E2DC 8px 16px);border:1px solid #DDD9D2;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px">
+                  <span style="font:500 8.5px ui-monospace,monospace;color:#A29B90">certificate</span>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:9px">
+                  <span style="font:600 14.5px Figtree">Drag your certificate here</span>
+                  <span style="font:400 12.5px Figtree;color:#9A948B">PDF, JPG or PNG · up to 10 MB</span>
+                  <span style="align-self:flex-start;padding:9px 17px;border-radius:9px;border:1px solid #D8D5D0;background:#fff;font:600 13.5px Figtree">Choose a file</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:16px">
+            <span style="width:30px;height:30px;flex:none;border-radius:50%;background:#EDEBE7;color:#98A0A8;display:flex;align-items:center;justify-content:center;font:700 13.5px Figtree">3</span>
+            <div style="flex:1;display:flex;flex-direction:column;gap:5px">
+              <span style="font:700 16px Figtree;color:#98A0A8">Marked complete</span>
+              <span style="font:400 13.5px/1.6 Figtree;color:#98A0A8;max-width:520px">Happens automatically the moment the certificate lands. Your next renewal date will be set to 4 August 2027 and your manager's dashboard updates the same day.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="width:280px;flex:none;display:flex;flex-direction:column;gap:14px">
+        <div style="background:#fff;border:1px solid #E6E4E0;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:13px">
+          <span style="font:700 12.5px Figtree;color:#6B7076;letter-spacing:.04em;text-transform:uppercase">Course details</span>
+          <div style="display:flex;justify-content:space-between;font:500 13px Figtree"><span style="color:#6B7076">Provider</span><span>SafeCare BC</span></div>
+          <div style="display:flex;justify-content:space-between;font:500 13px Figtree"><span style="color:#6B7076">Length</span><span>3 hours</span></div>
+          <div style="display:flex;justify-content:space-between;font:500 13px Figtree"><span style="color:#6B7076">Renews</span><span>Annually</span></div>
+          <div style="display:flex;justify-content:space-between;font:500 13px Figtree"><span style="color:#6B7076">Assigned</span><span>Team default</span></div>
+          <div style="display:flex;justify-content:space-between;font:500 13px Figtree"><span style="color:#6B7076">Cost to you</span><span>Covered</span></div>
+        </div>
+        <div style="background:#fff;border:1px solid #E6E4E0;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:11px">
+          <span style="font:700 12.5px Figtree;color:#6B7076;letter-spacing:.04em;text-transform:uppercase">Your history</span>
+          <div style="display:flex;flex-direction:column;gap:9px">
+            <div style="display:flex;justify-content:space-between;font:500 12.5px Figtree"><span>Completed 14 Jun 2025</span><span style="color:#0E5AA7">PDF</span></div>
+            <div style="display:flex;justify-content:space-between;font:500 12.5px Figtree"><span>Completed 2 Jun 2024</span><span style="color:#0E5AA7">PDF</span></div>
+            <div style="display:flex;justify-content:space-between;font:500 12.5px Figtree"><span>Completed 19 May 2023</span><span style="color:#0E5AA7">PDF</span></div>
+          </div>
+        </div>
+        <div style="background:#FBE8F2;border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:5px">
+          <span style="font:700 13px Figtree;color:#A11167">Overdue by 51 days</span>
+          <span style="font:400 12.5px/1.55 Figtree;color:#8A2B69">Janice Whitlock was notified on 14 June and again on 3 August.</span>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</div>
+</div>
+
+<div class="dv-opt" id="1j">
+<div class="dv-olabel"><a class="dv-oid" href="#1j">1j</a>Staff — upload treatment B: the certificate slot, empty then filled</div>
+<div style="display:flex;gap:20px">
+  <div class="dv-card" style="width:610px">
+    <div style="height:660px;background:#F7F6F4;padding:26px;display:flex;flex-direction:column;gap:20px;color:#1B1D21">
+      <div style="display:flex;flex-direction:column;gap:7px">
+        <span style="align-self:flex-start;display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:20px;background:#FDF0DF;color:#9C5400;font:600 12.5px Figtree"><span style="width:7px;height:7px;border-radius:50%;background:#E07B12"></span>Expires in 14 days</span>
+        <span style="font:700 22px/1.25 Figtree">N95 Respirator Fit Test</span>
+        <span style="font:400 13px Figtree;color:#6B7076">SafeCare BC · 30 min · Renews annually</span>
+      </div>
+
+      <div style="flex:1;background:#fff;border:1px solid #E6E4E0;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:16px">
+        <div style="flex:1;border:2px dashed #CFCBC4;border-radius:12px;background:repeating-linear-gradient(135deg,#FBFAF8 0 10px,#F4F2EE 10px 20px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px">
+          <span style="width:60px;height:76px;border-radius:5px;background:#fff;border:1px solid #E0DCD5;display:flex;align-items:center;justify-content:center;font:600 9px ui-monospace,monospace;color:#B0A99E">PDF</span>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:4px">
+            <span style="font:600 15px Figtree">Your certificate goes here</span>
+            <span style="font:400 12.5px Figtree;color:#8A8F95">Drop it in, or take a photo on your phone</span>
+          </div>
+          <span style="padding:10px 20px;border-radius:9px;background:#0E5AA7;color:#fff;font:600 13.5px Figtree">Upload certificate</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:13px;padding:14px 16px;background:#F7F6F4;border-radius:11px">
+          <span style="flex:1;font:400 13px/1.5 Figtree;color:#4A4F55">Haven't done the fit test yet? Book it and complete it on the SafeCare BC site first.</span>
+          <span style="padding:9px 16px;border-radius:8px;border:1px solid #D8D5D0;background:#fff;font:600 13px Figtree;white-space:nowrap">Go to training ↗</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dv-card" style="width:610px">
+    <div style="height:660px;background:#F7F6F4;padding:26px;display:flex;flex-direction:column;gap:20px;color:#1B1D21">
+      <div style="display:flex;flex-direction:column;gap:7px">
+        <span style="align-self:flex-start;display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:20px;background:#E9F5EC;color:#1F6B38;font:600 12.5px Figtree"><span style="width:7px;height:7px;border-radius:50%;background:#3E9B4E"></span>Complete · valid to 4 Aug 2027</span>
+        <span style="font:700 22px/1.25 Figtree">N95 Respirator Fit Test</span>
+        <span style="font:400 13px Figtree;color:#6B7076">SafeCare BC · 30 min · Renews annually</span>
+      </div>
+
+      <div style="flex:1;background:#fff;border:1px solid #E6E4E0;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:16px">
+        <div style="flex:1;border:1px solid #E6E4E0;border-radius:12px;background:#FAFAF9;display:flex;align-items:center;gap:20px;padding:22px">
+          <div style="width:96px;height:124px;flex:none;border-radius:6px;background:#fff;border:1px solid #E0DCD5;box-shadow:0 2px 6px rgba(0,0,0,.06);display:flex;flex-direction:column;padding:9px;gap:5px">
+            <span style="height:6px;width:60%;border-radius:2px;background:#E4E1DC"></span>
+            <span style="height:4px;width:85%;border-radius:2px;background:#EFEDE9"></span>
+            <span style="height:4px;width:75%;border-radius:2px;background:#EFEDE9"></span>
+            <span style="margin-top:auto;height:14px;width:44%;border-radius:2px;background:#E4EFE7"></span>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:7px">
+            <span style="font:600 14.5px Figtree">fit-test-aug-2026.pdf</span>
+            <span style="font:400 12.5px Figtree;color:#8A8F95">Uploaded 4 Aug 2026 · 412 KB</span>
+            <div style="display:flex;gap:9px;margin-top:5px">
+              <span style="padding:8px 14px;border-radius:8px;border:1px solid #D8D5D0;background:#fff;font:600 12.5px Figtree">View</span>
+              <span style="padding:8px 14px;border-radius:8px;border:1px solid #D8D5D0;background:#fff;font:600 12.5px Figtree">Replace</span>
+              <span style="padding:8px 14px;border-radius:8px;border:1px solid #E7BEDA;color:#A11167;font:600 12.5px Figtree">Remove</span>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:13px;padding:15px 17px;background:#E9F5EC;border-radius:11px">
+          <span style="width:24px;height:24px;flex:none;border-radius:50%;background:#3E9B4E;color:#fff;display:flex;align-items:center;justify-content:center;font:700 12px Figtree">✓</span>
+          <span style="flex:1;font:400 13px/1.5 Figtree;color:#1F6B38"><strong style="font-weight:700">Marked complete.</strong> We'll remind you on 21 July 2027, two weeks before this expires.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="dv-opt" id="1k">
+<div class="dv-olabel"><a class="dv-oid" href="#1k">1k</a>Admin — course catalogue</div>
+<div class="dv-card" style="width:1240px">
+<div style="display:flex;height:800px;background:#F7F6F4;color:#1B1D21">
+  <aside style="width:214px;flex:none;background:#fff;border-right:1px solid #E6E4E0;display:flex;flex-direction:column;padding:16px 12px;gap:20px">
+    <div style="padding:2px 8px"><img src="uploads/pasted-1785888278549-0.png" alt="New Vista" style="height:26px;width:auto"></div>
+    <div style="display:flex;flex-direction:column;gap:2px">
+      <sc-for list="{{ adminCourses }}" as="n" hint-placeholder-count="7">
+        <div style="display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;font:500 13.5px Figtree;color:#4A4F55;position:relative">
+          <sc-if value="{{ n.active }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;inset:0;background:#EAF1F9;border-radius:8px"></span></sc-if>
+          <span style="width:15px;height:15px;border-radius:4px;background:#D6DEE7;position:relative"></span>
+          <span style="position:relative">{{ n.label }}</span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="margin-top:auto;display:flex;align-items:center;gap:9px;padding:10px;border-radius:9px;background:#F7F6F4">
+      <span style="width:28px;height:28px;border-radius:50%;background:#E7EAEE;display:flex;align-items:center;justify-content:center;font:700 11px Figtree;color:#4A4F55">JW</span>
+      <div style="display:flex;flex-direction:column"><span style="font:600 12.5px Figtree">Janice Whitlock</span><span style="font:400 11px Figtree;color:#6B7076">Administrator</span></div>
+    </div>
+  </aside>
+
+  <main style="flex:1;display:flex;flex-direction:column;min-width:0">
+    <header style="height:60px;flex:none;background:#fff;border-bottom:1px solid #E6E4E0;display:flex;align-items:center;justify-content:space-between;padding:0 26px">
+      <div style="display:flex;align-items:baseline;gap:10px"><span style="font:700 16px Figtree">Courses</span><span style="font:500 13px Figtree;color:#6B7076">12 in the catalogue</span></div>
+      <span style="padding:8px 15px;border-radius:8px;background:#0E5AA7;color:#fff;font:600 13px Figtree">+ New course</span>
+    </header>
+
+    <div style="flex:1;padding:22px 26px;display:flex;flex-direction:column;gap:16px;overflow:hidden">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div style="flex:1;max-width:300px;background:#fff;border:1px solid #E6E4E0;border-radius:9px;padding:9px 13px;font:400 13px Figtree;color:#9A948B">Search courses…</div>
+        <div style="padding:9px 13px;background:#fff;border:1px solid #E6E4E0;border-radius:9px;font:500 13px Figtree;color:#4A4F55">All providers</div>
+        <div style="padding:9px 13px;background:#fff;border:1px solid #E6E4E0;border-radius:9px;font:500 13px Figtree;color:#4A4F55">All renewal periods</div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;overflow:hidden">
+        <sc-for list="{{ catalogue }}" as="c" hint-placeholder-count="12">
+          <div style="background:#fff;border:1px solid #E6E4E0;border-radius:12px;padding:16px 17px;display:flex;flex-direction:column;gap:9px">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">
+              <span style="font:600 14px/1.35 Figtree;flex:1">{{ c.n }}</span>
+              <span style="font:700 14px Figtree;color:#9A948B">···</span>
+            </div>
+            <span style="font:400 12.5px Figtree;color:#6B7076">{{ c.p }}</span>
+            <div style="display:flex;flex-wrap:wrap;gap:6px">
+              <span style="padding:4px 9px;border-radius:6px;background:#F2F0EC;font:500 11.5px Figtree;color:#4A4F55">{{ c.r }}</span>
+              <span style="padding:4px 9px;border-radius:6px;background:#F2F0EC;font:500 11.5px Figtree;color:#4A4F55">{{ c.mins }}</span>
+            </div>
+            <div style="margin-top:6px;padding-top:11px;border-top:1px solid #F2F0EC;display:flex;align-items:center;justify-content:space-between">
+              <span style="font:500 12.5px Figtree;color:#6B7076">{{ c.a }} assigned</span>
+              <span style="font:600 12.5px Figtree;color:#0E5AA7">Assign</span>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </main>
+</div>
+</div>
+</div>
+
+<div class="dv-opt" id="1l">
+<div class="dv-olabel"><a class="dv-oid" href="#1l">1l</a>Assigning courses — treatment A: modal, for one or two people</div>
+<div class="dv-card" style="width:760px">
+<div style="background:#fff;display:flex;flex-direction:column;color:#1B1D21;height:600px">
+  <div style="padding:20px 24px 16px;border-bottom:1px solid #E6E4E0;display:flex;align-items:flex-start;justify-content:space-between">
+    <div style="display:flex;flex-direction:column;gap:4px">
+      <span style="font:700 17px Figtree">Assign courses</span>
+      <span style="font:400 13px Figtree;color:#6B7076">Everyone selected gets an email today with a link to each course.</span>
+    </div>
+    <span style="font:400 20px Figtree;color:#9A948B">×</span>
+  </div>
+
+  <div style="padding:14px 24px;border-bottom:1px solid #E6E4E0;display:flex;align-items:center;gap:9px;flex-wrap:wrap">
+    <span style="font:600 12.5px Figtree;color:#6B7076">Assign to</span>
+    <span style="display:inline-flex;align-items:center;gap:8px;padding:5px 11px 5px 6px;border-radius:20px;background:#EAF1F9;font:600 12.5px Figtree;color:#134C82"><span style="width:20px;height:20px;border-radius:50%;background:#C3D7EC;display:flex;align-items:center;justify-content:center;font:700 9.5px Figtree">MR</span>Marisol Reyes ×</span>
+    <span style="display:inline-flex;align-items:center;gap:8px;padding:5px 11px 5px 6px;border-radius:20px;background:#EAF1F9;font:600 12.5px Figtree;color:#134C82"><span style="width:20px;height:20px;border-radius:50%;background:#C3D7EC;display:flex;align-items:center;justify-content:center;font:700 9.5px Figtree">AT</span>Aiko Tanaka ×</span>
+    <span style="display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:20px;background:#F2F0EC;font:600 12.5px Figtree;color:#4A4F55">Team: Recreation ×</span>
+    <span style="font:400 13px Figtree;color:#9A948B">Add a person or team…</span>
+  </div>
+
+  <div style="flex:1;display:flex;min-height:0">
+    <div style="flex:1;display:flex;flex-direction:column;border-right:1px solid #E6E4E0;min-width:0">
+      <div style="padding:12px 20px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #F2F0EC">
+        <div style="flex:1;background:#F7F6F4;border-radius:8px;padding:8px 12px;font:400 12.5px Figtree;color:#9A948B">Search the catalogue…</div>
+      </div>
+      <div style="flex:1;overflow:hidden;padding:6px 0">
+        <sc-for list="{{ catalogue }}" as="c" hint-placeholder-count="12">
+          <div style="padding:9px 20px;display:flex;align-items:center;gap:12px">
+            <span style="width:17px;height:17px;flex:none;border-radius:5px;border:1.5px solid #D8D5D0"></span>
+            <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+              <span style="font:500 13px Figtree;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ c.n }}</span>
+              <span style="font:400 11.5px Figtree;color:#9A948B">{{ c.p }}</span>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="width:290px;flex:none;background:#FAF9F7;display:flex;flex-direction:column">
+      <div style="padding:13px 18px;border-bottom:1px solid #E6E4E0;display:flex;align-items:baseline;gap:8px">
+        <span style="font:700 13px Figtree">Selected</span>
+        <span style="padding:2px 8px;border-radius:20px;background:#0E5AA7;color:#fff;font:700 11px Figtree">3</span>
+      </div>
+      <div style="flex:1;padding:12px 18px;display:flex;flex-direction:column;gap:10px">
+        <sc-for list="{{ selectedCourses }}" as="c" hint-placeholder-count="3">
+          <div style="background:#fff;border:1px solid #E6E4E0;border-radius:9px;padding:11px 12px;display:flex;flex-direction:column;gap:3px">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px">
+              <span style="font:600 12.5px/1.35 Figtree">{{ c.n }}</span>
+              <span style="font:400 14px Figtree;color:#9A948B">×</span>
+            </div>
+            <span style="font:400 11.5px Figtree;color:#9A948B">Due {{ c.due }}</span>
+          </div>
+        </sc-for>
+        <div style="margin-top:auto;display:flex;flex-direction:column;gap:9px">
+          <div style="display:flex;align-items:center;gap:9px"><span style="width:17px;height:17px;border-radius:5px;background:#0E5AA7;display:flex;align-items:center;justify-content:center;color:#fff;font:700 10.5px Figtree">✓</span><span style="font:500 12.5px Figtree;color:#4A4F55">Email them now</span></div>
+          <div style="display:flex;align-items:center;gap:9px"><span style="width:17px;height:17px;border-radius:5px;border:1.5px solid #D8D5D0"></span><span style="font:500 12.5px Figtree;color:#4A4F55">Skip people who already have it</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding:15px 24px;border-top:1px solid #E6E4E0;display:flex;align-items:center;justify-content:space-between">
+    <span style="font:400 12.5px Figtree;color:#6B7076">3 courses × 6 people = 14 new assignments (4 already held)</span>
+    <div style="display:flex;gap:10px">
+      <span style="padding:9px 16px;border-radius:8px;border:1px solid #D8D5D0;font:600 13px Figtree;color:#4A4F55">Cancel</span>
+      <span style="padding:9px 18px;border-radius:8px;background:#0E5AA7;color:#fff;font:600 13px Figtree">Assign &amp; notify</span>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+
+<div class="dv-opt" id="1m">
+<div class="dv-olabel"><a class="dv-oid" href="#1m">1m</a>Assigning courses — treatment B: full-page, for a whole-home rollout</div>
+<div class="dv-card" style="width:1240px">
+<div style="height:800px;background:#F7F6F4;display:flex;flex-direction:column;color:#1B1D21">
+  <div style="background:#fff;border-bottom:1px solid #E6E4E0">
+    <div style="height:62px;display:flex;align-items:center;padding:0 26px;gap:20px">
+      <span style="font:400 20px Figtree;color:#9A948B">×</span>
+      <span style="font:700 15px Figtree">Assign a course</span>
+      <div style="flex:1;display:flex;justify-content:center;align-items:center;gap:10px">
+        <span style="font:500 13px Figtree;color:#6B7076">Step 2 of 3</span>
+        <span style="font:700 14px Figtree">Choose who takes it</span>
+      </div>
+      <span style="font:500 13px Figtree;color:#6B7076">Next: Review</span>
+      <span style="padding:8px 18px;border-radius:8px;background:#0E5AA7;color:#fff;font:600 13px Figtree">Continue</span>
+    </div>
+    <div style="display:flex;height:3px">
+      <span style="flex:1;background:#0E5AA7"></span><span style="flex:1;background:#0E5AA7"></span><span style="flex:1;background:#E6E4E0"></span>
+    </div>
+  </div>
+
+  <div style="flex:1;display:flex;justify-content:center;padding:34px 26px;overflow:hidden">
+    <div style="width:840px;display:flex;flex-direction:column;gap:22px">
+      <div style="background:#fff;border:1px solid #E6E4E0;border-radius:14px;padding:20px 24px;display:flex;align-items:center;gap:18px">
+        <div style="width:56px;height:56px;flex:none;border-radius:12px;background:repeating-linear-gradient(135deg,#EAF1F9 0 8px,#DCE7F3 8px 16px)"></div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:3px">
+          <span style="font:700 17px Figtree">Gentle Persuasive Approaches in Dementia Care</span>
+          <span style="font:400 13px Figtree;color:#6B7076">GPA · 7 hours · Renews every 2 years · Certificate required</span>
+        </div>
+        <span style="font:600 13px Figtree;color:#0E5AA7">Change course</span>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:12px;min-height:0">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <span style="font:700 14px Figtree">Pick teams, then fine-tune individuals</span>
+          <span style="font:600 13px Figtree;color:#0E5AA7">Select everyone (74)</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:11px">
+          <sc-for list="{{ teams }}" as="t" hint-placeholder-count="8">
+            <div style="background:#fff;border:1px solid #E6E4E0;border-radius:11px;padding:13px 14px;display:flex;flex-direction:column;gap:7px;position:relative">
+              <sc-if value="{{ t.sel }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;inset:-1px;border:2px solid #0E5AA7;border-radius:11px"></span></sc-if>
+              <div style="display:flex;align-items:center;gap:9px;position:relative">
+                <span style="width:17px;height:17px;flex:none;border-radius:5px;border:1.5px solid #D8D5D0"></span>
+                <span style="font:600 13px/1.3 Figtree">{{ t.n }}</span>
+              </div>
+              <span style="font:400 11.5px Figtree;color:#9A948B;position:relative">{{ t.c }} people</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="background:#fff;border:1px solid #E6E4E0;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-height:0">
+        <div style="padding:13px 20px;background:#FAF9F7;border-bottom:1px solid #E6E4E0;display:flex;align-items:center;justify-content:space-between">
+          <span style="font:700 13px Figtree">45 people selected</span>
+          <span style="font:500 12.5px Figtree;color:#6B7076">6 already hold a valid certificate and will be skipped</span>
+        </div>
+        <div style="padding:14px 20px;display:flex;flex-wrap:wrap;gap:8px">
+          <sc-for list="{{ teamPeople }}" as="p" hint-placeholder-count="12">
+            <div style="display:flex;align-items:center;gap:8px;padding:6px 12px 6px 7px;background:#F7F6F4;border-radius:22px">
+              <span style="width:24px;height:24px;border-radius:50%;background:#E7EAEE;display:flex;align-items:center;justify-content:center;font:700 10px Figtree;color:#4A4F55">{{ p.i }}</span>
+              <span style="font:500 12.5px Figtree">{{ p.n }}</span>
+              <span style="font:400 13px Figtree;color:#9A948B">×</span>
+            </div>
+          </sc-for>
+          <span style="padding:6px 12px;border-radius:22px;border:1px dashed #CFCBC4;font:600 12.5px Figtree;color:#0E5AA7">+ 33 more</span>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:14px">
+        <div style="flex:1;background:#fff;border:1px solid #E6E4E0;border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:7px">
+          <span style="font:600 13px Figtree">Deadline</span>
+          <div style="display:flex;gap:8px">
+            <span style="padding:7px 13px;border-radius:8px;background:#EAF1F9;border:1px solid #0E5AA7;font:600 12.5px Figtree;color:#0E5AA7">30 days</span>
+            <span style="padding:7px 13px;border-radius:8px;border:1px solid #D8D5D0;font:600 12.5px Figtree;color:#6B7076">60 days</span>
+            <span style="padding:7px 13px;border-radius:8px;border:1px solid #D8D5D0;font:600 12.5px Figtree;color:#6B7076">Pick a date</span>
+          </div>
+        </div>
+        <div style="flex:1;background:#fff;border:1px solid #E6E4E0;border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:7px">
+          <span style="font:600 13px Figtree">Also apply to future hires in these teams</span>
+          <div style="display:flex;align-items:center;gap:9px"><span style="width:17px;height:17px;border-radius:5px;background:#0E5AA7;display:flex;align-items:center;justify-content:center;color:#fff;font:700 10.5px Figtree">✓</span><span style="font:400 12.5px Figtree;color:#4A4F55">Add it to the team's required course set</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+
+<div class="dv-opt" id="1n">
+<div class="dv-olabel"><a class="dv-oid" href="#1n">1n</a>Admin — compliance report</div>
+<div class="dv-card" style="width:1240px">
+<div style="display:flex;height:800px;background:#F7F6F4;color:#1B1D21">
+  <aside style="width:214px;flex:none;background:#fff;border-right:1px solid #E6E4E0;display:flex;flex-direction:column;padding:16px 12px;gap:20px">
+    <div style="padding:2px 8px"><img src="uploads/pasted-1785888278549-0.png" alt="New Vista" style="height:26px;width:auto"></div>
+    <div style="display:flex;flex-direction:column;gap:2px">
+      <sc-for list="{{ adminCompliance }}" as="n" hint-placeholder-count="7">
+        <div style="display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;font:500 13.5px Figtree;color:#4A4F55;position:relative">
+          <sc-if value="{{ n.active }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;inset:0;background:#EAF1F9;border-radius:8px"></span></sc-if>
+          <span style="width:15px;height:15px;border-radius:4px;background:#D6DEE7;position:relative"></span>
+          <span style="position:relative">{{ n.label }}</span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="margin-top:auto;display:flex;align-items:center;gap:9px;padding:10px;border-radius:9px;background:#F7F6F4">
+      <span style="width:28px;height:28px;border-radius:50%;background:#E7EAEE;display:flex;align-items:center;justify-content:center;font:700 11px Figtree;color:#4A4F55">JW</span>
+      <div style="display:flex;flex-direction:column"><span style="font:600 12.5px Figtree">Janice Whitlock</span><span style="font:400 11px Figtree;color:#6B7076">Administrator</span></div>
+    </div>
+  </aside>
+
+  <main style="flex:1;display:flex;flex-direction:column;min-width:0">
+    <header style="height:60px;flex:none;background:#fff;border-bottom:1px solid #E6E4E0;display:flex;align-items:center;justify-content:space-between;padding:0 26px">
+      <div style="display:flex;align-items:baseline;gap:10px"><span style="font:700 16px Figtree">Compliance</span><span style="font:500 13px Figtree;color:#6B7076">as at 4 Aug 2026</span></div>
+      <div style="display:flex;gap:10px">
+        <span style="padding:8px 14px;border-radius:8px;border:1px solid #D8D5D0;font:600 13px Figtree;color:#4A4F55">Export CSV</span>
+        <span style="padding:8px 14px;border-radius:8px;border:1px solid #D8D5D0;font:600 13px Figtree;color:#4A4F55">Export PDF</span>
+        <span style="padding:8px 15px;border-radius:8px;background:#0E5AA7;color:#fff;font:600 13px Figtree">Nudge everyone at risk</span>
+      </div>
+    </header>
+
+    <div style="flex:1;padding:24px 26px;display:flex;flex-direction:column;gap:20px;overflow:hidden">
+      <div style="display:flex;gap:14px">
+        <div style="flex:1.4;background:#fff;border:1px solid #E6E4E0;border-radius:14px;padding:20px 22px;display:flex;align-items:center;gap:22px">
+          <div style="position:relative;width:88px;height:88px;flex:none;border-radius:50%;background:conic-gradient(#3E9B4E 0 88%,#EDEBE7 88% 100%);display:flex;align-items:center;justify-content:center">
+            <span style="width:66px;height:66px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font:700 20px Figtree">88%</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <span style="font:700 15px Figtree">Home-wide compliance</span>
+            <span style="font:400 13px/1.5 Figtree;color:#6B7076">651 of 738 required certificates are current.<br>Up 4 points since July.</span>
+          </div>
+        </div>
+        <div style="flex:1;background:#fff;border:1px solid #E6E4E0;border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:6px">
+          <span style="font:500 12.5px Figtree;color:#6B7076">Expiring in 14 days</span>
+          <span style="font:700 30px Figtree;color:#9C5400">17</span>
+          <span style="font:400 12px Figtree;color:#9A948B">across 12 people</span>
+        </div>
+        <div style="flex:1;background:#fff;border:1px solid #E6E4E0;border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:6px">
+          <span style="font:500 12.5px Figtree;color:#6B7076">Expired</span>
+          <span style="font:700 30px Figtree;color:#A11167">9</span>
+          <span style="font:400 12px Figtree;color:#9A948B">across 7 people</span>
+        </div>
+        <div style="flex:1;background:#fff;border:1px solid #E6E4E0;border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:6px">
+          <span style="font:500 12.5px Figtree;color:#6B7076">Never started</span>
+          <span style="font:700 30px Figtree;color:#5A6068">61</span>
+          <span style="font:400 12px Figtree;color:#9A948B">mostly new hires</span>
+        </div>
+      </div>
+
+      <div style="flex:1;display:flex;gap:18px;min-height:0">
+        <div style="flex:1.5;display:flex;flex-direction:column;gap:11px;min-width:0">
+          <span style="font:700 13.5px Figtree">Needs action first</span>
+          <div style="background:#fff;border:1px solid #E6E4E0;border-radius:12px;overflow:hidden">
+            <div style="display:flex;align-items:center;gap:14px;padding:11px 17px;background:#FAF9F7;border-bottom:1px solid #E6E4E0;font:600 11.5px Figtree;color:#6B7076;letter-spacing:.04em;text-transform:uppercase">
+              <span style="flex:1">Person &amp; course</span><span style="width:110px">Team</span><span style="width:120px">Status</span><span style="width:76px;text-align:right"></span>
+            </div>
+            <sc-for list="{{ atRisk }}" as="r" hint-placeholder-count="9">
+              <div style="display:flex;align-items:center;gap:14px;padding:11px 17px;border-bottom:1px solid #F2F0EC">
+                <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+                  <span style="font:600 13px Figtree">{{ r.who }}</span>
+                  <span style="font:400 12px Figtree;color:#6B7076">{{ r.course }}</span>
+                </div>
+                <span style="width:110px;font:400 12.5px Figtree;color:#6B7076">{{ r.team }}</span>
+                <div style="width:120px">
+                  <sc-if value="{{ r.over }}" hint-placeholder-val="{{ true }}"><span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:20px;background:#FBE8F2;color:#A11167;font:600 11.5px Figtree">{{ r.when }}</span></sc-if>
+                  <sc-if value="{{ r.due }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:20px;background:#FDF0DF;color:#9C5400;font:600 11.5px Figtree">{{ r.when }}</span></sc-if>
+                </div>
+                <span style="width:76px;text-align:right;font:600 12.5px Figtree;color:#0E5AA7">Nudge</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="flex:1;display:flex;flex-direction:column;gap:11px;min-width:0">
+          <span style="font:700 13.5px Figtree">By team</span>
+          <div style="background:#fff;border:1px solid #E6E4E0;border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:13px">
+            <sc-for list="{{ teams }}" as="t" hint-placeholder-count="8">
+              <div style="display:flex;flex-direction:column;gap:5px">
+                <div style="display:flex;justify-content:space-between;font:500 12.5px Figtree"><span>{{ t.n }}</span><span style="color:#6B7076">{{ t.comp }}%</span></div>
+                <span style="height:6px;border-radius:3px;background:#EDEBE7;display:block;overflow:hidden"><span style="display:block;height:6px;border-radius:3px;background:#3E9B4E;width:{{ t.pct }}"></span></span>
+              </div>
+            </sc-for>
+          </div>
+          <div style="background:#fff;border:1px solid #E6E4E0;border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:9px">
+            <span style="font:700 12.5px Figtree;color:#6B7076;letter-spacing:.04em;text-transform:uppercase">Audit log</span>
+            <sc-for list="{{ auditLog }}" as="a" hint-placeholder-count="4">
+              <div style="display:flex;flex-direction:column;gap:1px">
+                <span style="font:500 12.5px/1.45 Figtree;color:#4A4F55">{{ a.t }}</span>
+                <span style="font:400 11.5px Figtree;color:#9A948B">{{ a.d }}</span>
+              </div>
+            </sc-for>
+            <span style="font:600 12.5px Figtree;color:#0E5AA7">View full log</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</div>
+</div>
+
+<div class="dv-opt" id="1o">
+<div class="dv-olabel"><a class="dv-oid" href="#1o">1o</a>Admin — automated email settings</div>
+<div class="dv-card" style="width:1240px">
+<div style="display:flex;height:800px;background:#F7F6F4;color:#1B1D21">
+  <aside style="width:214px;flex:none;background:#fff;border-right:1px solid #E6E4E0;display:flex;flex-direction:column;padding:16px 12px;gap:20px">
+    <div style="padding:2px 8px"><img src="uploads/pasted-1785888278549-0.png" alt="New Vista" style="height:26px;width:auto"></div>
+    <div style="display:flex;flex-direction:column;gap:2px">
+      <sc-for list="{{ adminNotify }}" as="n" hint-placeholder-count="7">
+        <div style="display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;font:500 13.5px Figtree;color:#4A4F55;position:relative">
+          <sc-if value="{{ n.active }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;inset:0;background:#EAF1F9;border-radius:8px"></span></sc-if>
+          <span style="width:15px;height:15px;border-radius:4px;background:#D6DEE7;position:relative"></span>
+          <span style="position:relative">{{ n.label }}</span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="margin-top:auto;display:flex;align-items:center;gap:9px;padding:10px;border-radius:9px;background:#F7F6F4">
+      <span style="width:28px;height:28px;border-radius:50%;background:#E7EAEE;display:flex;align-items:center;justify-content:center;font:700 11px Figtree;color:#4A4F55">JW</span>
+      <div style="display:flex;flex-direction:column"><span style="font:600 12.5px Figtree">Janice Whitlock</span><span style="font:400 11px Figtree;color:#6B7076">Administrator</span></div>
+    </div>
+  </aside>
+
+  <main style="flex:1;display:flex;flex-direction:column;min-width:0">
+    <header style="height:60px;flex:none;background:#fff;border-bottom:1px solid #E6E4E0;display:flex;align-items:center;padding:0 26px">
+      <span style="font:700 16px Figtree">Notifications</span>
+    </header>
+
+    <div style="flex:1;padding:28px 34px;display:flex;justify-content:center;overflow:hidden">
+      <div style="width:760px;display:flex;flex-direction:column;gap:22px">
+        <div style="display:flex;flex-direction:column;gap:5px">
+          <span style="font:700 18px Figtree">Automated emails</span>
+          <span style="font:400 13.5px/1.55 Figtree;color:#6B7076">These send themselves. Nobody has to remember anything.</span>
+        </div>
+
+        <div style="background:#fff;border:1px solid #E6E4E0;border-radius:14px;overflow:hidden">
+          <sc-for list="{{ emailRules }}" as="e" hint-placeholder-count="6">
+            <div style="padding:17px 20px;border-bottom:1px solid #F2F0EC;display:flex;align-items:flex-start;gap:16px">
+              <div style="flex:1;display:flex;flex-direction:column;gap:4px">
+                <span style="font:600 14px Figtree">{{ e.t }}</span>
+                <span style="font:400 12.5px/1.5 Figtree;color:#6B7076">{{ e.d }}</span>
+                <span style="font:500 11.5px Figtree;color:#9A948B">Goes to {{ e.who }}</span>
+              </div>
+              <span style="font:600 12.5px Figtree;color:#0E5AA7;padding-top:2px">Edit template</span>
+              <sc-if value="{{ e.on }}" hint-placeholder-val="{{ true }}"><span style="width:42px;height:24px;flex:none;border-radius:14px;background:#0E5AA7;display:flex;align-items:center;justify-content:flex-end;padding:0 3px"><span style="width:18px;height:18px;border-radius:50%;background:#fff"></span></span></sc-if>
+              <sc-if value="{{ e.off }}" hint-placeholder-val="{{ false }}"><span style="width:42px;height:24px;flex:none;border-radius:14px;background:#DDD9D2;display:flex;align-items:center;padding:0 3px"><span style="width:18px;height:18px;border-radius:50%;background:#fff"></span></span></sc-if>
+            </div>
+          </sc-for>
+        </div>
+
+        <div style="background:#fff;border:1px solid #E6E4E0;border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:16px">
+          <span style="font:700 14px Figtree">Expiry reminder schedule</span>
+          <div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap">
+            <span style="padding:7px 14px;border-radius:8px;background:#EAF1F9;border:1px solid #0E5AA7;font:600 12.5px Figtree;color:#0E5AA7">14 days before ✓</span>
+            <span style="padding:7px 14px;border-radius:8px;background:#EAF1F9;border:1px solid #0E5AA7;font:600 12.5px Figtree;color:#0E5AA7">On the day ✓</span>
+            <span style="padding:7px 14px;border-radius:8px;border:1px solid #D8D5D0;font:600 12.5px Figtree;color:#6B7076">7 days before</span>
+            <span style="padding:7px 14px;border-radius:8px;border:1px solid #D8D5D0;font:600 12.5px Figtree;color:#6B7076">30 days before</span>
+            <span style="padding:7px 14px;border-radius:8px;border:1px dashed #CFCBC4;font:600 12.5px Figtree;color:#0E5AA7">+ Custom</span>
+          </div>
+          <div style="height:1px;background:#F2F0EC"></div>
+          <div style="display:flex;gap:20px">
+            <div style="flex:1;display:flex;flex-direction:column;gap:6px">
+              <span style="font:600 12.5px Figtree;color:#4A4F55">Send at</span>
+              <div style="border:1px solid #D8D5D0;border-radius:9px;padding:9px 13px;font:400 13px Figtree;display:flex;justify-content:space-between">6:00 am, Pacific<span style="color:#9A948B">▾</span></div>
+            </div>
+            <div style="flex:1;display:flex;flex-direction:column;gap:6px">
+              <span style="font:600 12.5px Figtree;color:#4A4F55">Weekly digest to admins</span>
+              <div style="border:1px solid #D8D5D0;border-radius:9px;padding:9px 13px;font:400 13px Figtree;display:flex;justify-content:space-between">Monday mornings<span style="color:#9A948B">▾</span></div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;padding:13px 15px;background:#F7F6F4;border-radius:10px">
+            <span style="width:17px;height:17px;border-radius:5px;background:#0E5AA7;display:flex;align-items:center;justify-content:center;color:#fff;font:700 10.5px Figtree">✓</span>
+            <span style="font:400 12.5px/1.5 Figtree;color:#4A4F55">Copy the person's team lead once a course is more than 7 days overdue</span>
+          </div>
+        </div>
+
+        <div style="background:#fff;border:1px solid #E6E4E0;border-radius:14px;padding:20px 22px;display:flex;align-items:center;gap:18px">
+          <div style="flex:1;display:flex;flex-direction:column;gap:4px">
+            <span style="font:700 14px Figtree">Reply-to address</span>
+            <span style="font:400 12.5px Figtree;color:#6B7076">Staff replies go here instead of a no-reply inbox.</span>
+          </div>
+          <div style="width:260px;border:1px solid #D8D5D0;border-radius:9px;padding:9px 13px;font:400 13px Figtree">training@newvista.ca</div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</div>
+</div>
+
+<div class="dv-opt" id="1p">
+<div class="dv-olabel"><a class="dv-oid" href="#1p">1p</a>The two emails that do the work</div>
+<div style="display:flex;gap:20px">
+  <div class="dv-card" style="width:560px;background:#F2F0EC;padding:26px">
+    <div style="background:#fff;border-radius:10px;overflow:hidden;border:1px solid #E6E4E0">
+      <div style="padding:20px 26px;border-bottom:3px solid #0E5AA7">
+        <img src="uploads/pasted-1785888278549-0.png" alt="New Vista" style="height:30px;width:auto">
+      </div>
+      <div style="padding:28px 26px;display:flex;flex-direction:column;gap:18px;color:#1B1D21">
+        <span style="font:700 21px/1.3 Figtree">A new course has been assigned to you</span>
+        <span style="font:400 14.5px/1.65 Figtree;color:#4A4F55">Hi Marisol,<br><br>Janice Whitlock has assigned you <strong>Gentle Persuasive Approaches in Dementia Care</strong>. Please finish it by <strong>27 August 2026</strong>.</span>
+        <div style="border:1px solid #E6E4E0;border-radius:11px;padding:17px 19px;display:flex;flex-direction:column;gap:9px;background:#FAF9F7">
+          <span style="font:700 15px Figtree">Gentle Persuasive Approaches in Dementia Care</span>
+          <div style="display:flex;justify-content:space-between;font:400 13.5px Figtree;color:#6B7076"><span>Provider</span><span style="color:#1B1D21">GPA</span></div>
+          <div style="display:flex;justify-content:space-between;font:400 13.5px Figtree;color:#6B7076"><span>Length</span><span style="color:#1B1D21">7 hours</span></div>
+          <div style="display:flex;justify-content:space-between;font:400 13.5px Figtree;color:#6B7076"><span>Due</span><span style="color:#1B1D21">27 August 2026</span></div>
+        </div>
+        <span style="align-self:flex-start;padding:13px 24px;border-radius:9px;background:#0E5AA7;color:#fff;font:600 15px Figtree">Open the course</span>
+        <span style="font:400 13.5px/1.65 Figtree;color:#6B7076">When you've finished, upload your certificate in New Vista Training and you're done — nothing else to send anyone.</span>
+      </div>
+      <div style="padding:18px 26px;background:#FAF9F7;border-top:1px solid #E6E4E0;font:400 12px/1.6 Figtree;color:#9A948B">
+        New Vista Society · Burnaby, BC<br>Questions? Reply to this email — it goes to training@newvista.ca.
+      </div>
+    </div>
+  </div>
+
+  <div class="dv-card" style="width:560px;background:#F2F0EC;padding:26px">
+    <div style="background:#fff;border-radius:10px;overflow:hidden;border:1px solid #E6E4E0">
+      <div style="padding:20px 26px;border-bottom:3px solid #E07B12">
+        <img src="uploads/pasted-1785888278549-0.png" alt="New Vista" style="height:30px;width:auto">
+      </div>
+      <div style="padding:28px 26px;display:flex;flex-direction:column;gap:18px;color:#1B1D21">
+        <span style="align-self:flex-start;padding:5px 12px;border-radius:20px;background:#FDF0DF;color:#9C5400;font:700 12.5px Figtree">EXPIRES IN 14 DAYS</span>
+        <span style="font:700 21px/1.3 Figtree">Your N95 Fit Test expires on 18 August</span>
+        <span style="font:400 14.5px/1.65 Figtree;color:#4A4F55">Hi Marisol,<br><br>Your certificate for <strong>N95 Respirator Fit Test</strong> runs out in two weeks. Book and complete the renewal, then upload the new certificate to keep your record current.</span>
+        <div style="border-left:3px solid #E07B12;padding:4px 0 4px 15px;display:flex;flex-direction:column;gap:3px">
+          <span style="font:600 14px Figtree">Expires 18 August 2026</span>
+          <span style="font:400 13px Figtree;color:#6B7076">Last completed 18 August 2025 · SafeCare BC · 30 min</span>
+        </div>
+        <div style="display:flex;gap:10px">
+          <span style="padding:13px 22px;border-radius:9px;background:#0E5AA7;color:#fff;font:600 15px Figtree">Renew now</span>
+          <span style="padding:13px 22px;border-radius:9px;border:1px solid #D8D5D0;font:600 15px Figtree;color:#4A4F55">Upload certificate</span>
+        </div>
+        <span style="font:400 13.5px/1.65 Figtree;color:#6B7076">If it lapses, your manager is notified automatically and it will show as expired on the home's compliance report.</span>
+      </div>
+      <div style="padding:18px 26px;background:#FAF9F7;border-top:1px solid #E6E4E0;font:400 12px/1.6 Figtree;color:#9A948B">
+        New Vista Society · Burnaby, BC<br>You're getting this because a course on your record is expiring.
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="dv-opt" id="1q">
+<div class="dv-olabel"><a class="dv-oid" href="#1q">1q</a>Signing in for the first time</div>
+<div style="display:flex;gap:20px">
+  <div class="dv-card" style="width:520px">
+    <div style="height:600px;background:#F7F6F4;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px;color:#1B1D21">
+      <div style="width:100%;max-width:360px;display:flex;flex-direction:column;gap:22px">
+        <img src="uploads/pasted-1785888278549-0.png" alt="New Vista" style="height:38px;width:auto;align-self:flex-start">
+        <div style="display:flex;flex-direction:column;gap:5px">
+          <span style="font:700 22px Figtree">Training &amp; certificates</span>
+          <span style="font:400 13.5px/1.55 Figtree;color:#6B7076">Sign in with the email your manager used to invite you.</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:13px">
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <span style="font:600 12.5px Figtree;color:#4A4F55">Email</span>
+            <div style="background:#fff;border:1px solid #D8D5D0;border-radius:9px;padding:11px 13px;font:400 13.5px Figtree;color:#9A948B">you@newvista.ca</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <span style="font:600 12.5px Figtree;color:#4A4F55">Password</span>
+            <div style="background:#fff;border:1px solid #D8D5D0;border-radius:9px;padding:11px 13px;font:400 13.5px Figtree;color:#9A948B">••••••••</div>
+          </div>
+          <span style="padding:12px 0;text-align:center;border-radius:9px;background:#0E5AA7;color:#fff;font:600 14.5px Figtree">Sign in</span>
+          <span style="text-align:center;font:500 13px Figtree;color:#0E5AA7">Email me a sign-in link instead</span>
+        </div>
+        <span style="font:400 12.5px/1.6 Figtree;color:#9A948B;text-align:center">No invite yet? Ask your manager to add you.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="dv-card" style="width:520px">
+    <div style="height:600px;background:#fff;display:flex;flex-direction:column;padding:40px;color:#1B1D21;gap:24px">
+      <img src="uploads/pasted-1785888278549-0.png" alt="New Vista" style="height:34px;width:auto;align-self:flex-start">
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <span style="font:400 13px Figtree;color:#6B7076">Step 2 of 2</span>
+        <span style="font:700 23px/1.25 Figtree">Welcome, Priya. Here's what you owe.</span>
+        <span style="font:400 13.5px/1.6 Figtree;color:#6B7076">Nine courses come with the Care Aide role. Three are needed before your first shift on 18 August.</span>
+      </div>
+      <div style="flex:1;border:1px solid #E6E4E0;border-radius:12px;overflow:hidden;display:flex;flex-direction:column">
+        <div style="padding:11px 16px;background:#FBE8F2;font:700 12px Figtree;color:#A11167;letter-spacing:.03em">BEFORE YOUR FIRST SHIFT</div>
+        <sc-for list="{{ onboardingFirst }}" as="c" hint-placeholder-count="3">
+          <div style="padding:12px 16px;border-bottom:1px solid #F2F0EC;display:flex;align-items:center;gap:11px">
+            <span style="width:18px;height:18px;flex:none;border-radius:50%;border:1.5px solid #D8D5D0"></span>
+            <div style="flex:1;display:flex;flex-direction:column"><span style="font:600 13px Figtree">{{ c.n }}</span><span style="font:400 11.5px Figtree;color:#9A948B">{{ c.p }}</span></div>
+            <span style="font:600 12px Figtree;color:#6B7076">{{ c.mins }}</span>
+          </div>
+        </sc-for>
+        <div style="padding:11px 16px;background:#FAF9F7;font:700 12px Figtree;color:#6B7076;letter-spacing:.03em;border-top:1px solid #E6E4E0">WITHIN 90 DAYS</div>
+        <sc-for list="{{ onboardingLater }}" as="c" hint-placeholder-count="3">
+          <div style="padding:12px 16px;border-bottom:1px solid #F2F0EC;display:flex;align-items:center;gap:11px">
+            <span style="width:18px;height:18px;flex:none;border-radius:50%;border:1.5px solid #D8D5D0"></span>
+            <div style="flex:1;display:flex;flex-direction:column"><span style="font:600 13px Figtree">{{ c.n }}</span><span style="font:400 11.5px Figtree;color:#9A948B">{{ c.p }}</span></div>
+            <span style="font:600 12px Figtree;color:#6B7076">{{ c.mins }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <span style="flex:1;text-align:center;padding:13px 0;border-radius:9px;background:#0E5AA7;color:#fff;font:600 14.5px Figtree">Start my first course</span>
+        <span style="font:500 13.5px Figtree;color:#6B7076">Later</span>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+</div>
+<p class="dv-next">Try next: "make <a class="dv-oid" href="#1a">1a</a> the staff default and drop <a class="dv-oid" href="#1b">1b</a>" · "the matrix in <a class="dv-oid" href="#1e">1e</a> should be the main members view" · "show what an admin sees when a certificate needs checking" · "add a manager-of-one-team view"</p>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const nav = (active, items) => items.map(l => ({ label: l, active: l === active }));
+    const needsAction = [
+      { name: 'Safe Handling & MSI Prevention', short: 'Safe Handling', provider: 'SafeCare BC', mins: '3 hrs', date: 'Expired 14 Jun 2026', over: true, due: false, todo: false },
+      { name: 'N95 Respirator Fit Test', short: 'N95 Fit Test', provider: 'SafeCare BC', mins: '30 min', date: 'Expires 18 Aug 2026', over: false, due: true, todo: false },
+      { name: 'Gentle Persuasive Approaches in Dementia Care', short: 'GPA Dementia Care', provider: 'GPA', mins: '7 hrs', date: 'Assigned 28 Jul 2026', over: false, due: false, todo: true }
+    ];
+    const doneCourses = [
+      { name: 'Provincial Violence Prevention Curriculum', short: 'Violence Prevention', provider: 'SWITCH BC', date: 'Valid to 3 Mar 2029' },
+      { name: 'WHMIS 2015', short: 'WHMIS 2015', provider: 'WorkSafeBC', date: 'Valid to 12 Jan 2027' },
+      { name: 'Infection Prevention & Control', short: 'Infection Control', provider: 'SafeCare BC', date: 'Valid to 9 Feb 2027' },
+      { name: 'Hand Hygiene', short: 'Hand Hygiene', provider: 'Fraser Health', date: 'Valid to 2 Apr 2027' },
+      { name: "San'yas Indigenous Cultural Safety — Core Health", short: "San'yas ICS Core", provider: 'PHSA', date: 'No renewal' },
+      { name: 'Emergency Preparedness & Fire Safety', short: 'Fire Safety', provider: 'New Vista', date: 'Valid to 21 Oct 2026' }
+    ];
+    const members = [
+      { n: 'Amrit Dhaliwal', r: 'Care Aide', t: 'Care Aides', i: 'AD', done: 12, tot: 12, note: 'All current', last: '2 Aug 2026', ok: true },
+      { n: 'Grace Okonkwo', r: 'Licensed Practical Nurse', t: 'LPNs', i: 'GO', done: 10, tot: 11, note: 'Fit Test expires in 9 days', last: '28 Jul 2026', due: true },
+      { n: 'Marisol Reyes', r: 'Care Aide', t: 'Care Aides', i: 'MR', done: 6, tot: 9, note: '1 expired, 1 not started', last: '14 Jun 2026', over: true },
+      { n: 'Tomas Berg', r: 'Food Services', t: 'Food Services', i: 'TB', done: 8, tot: 9, note: 'FOODSAFE expires 20 Aug', last: '19 Jul 2026', due: true },
+      { n: 'Lena Petrov', r: 'Registered Nurse', t: 'RNs', i: 'LP', done: 13, tot: 13, note: 'All current', last: '30 Jul 2026', ok: true },
+      { n: 'Ravi Sekhon', r: 'Housekeeping', t: 'Housekeeping', i: 'RS', done: 7, tot: 7, note: 'All current', last: '11 Jul 2026', ok: true },
+      { n: 'Aiko Tanaka', r: 'Recreation Aide', t: 'Recreation', i: 'AT', done: 5, tot: 7, note: '2 not started', last: '3 Jun 2026', todo: true },
+      { n: 'Daniel Mwangi', r: 'Care Aide', t: 'Care Aides', i: 'DM', done: 0, tot: 9, note: 'Invite sent 1 Aug — not accepted', last: '—', inv: true },
+      { n: 'Fatima Haidari', r: 'Care Aide', t: 'Care Aides', i: 'FH', done: 9, tot: 9, note: 'All current', last: '22 Jul 2026', ok: true },
+      { n: 'Colin Frizzell', r: 'Maintenance', t: 'Facilities', i: 'CF', done: 4, tot: 6, note: 'WHMIS expired 2 Jul', last: '2 Jul 2026', over: true }
+    ];
+    const teams = [
+      { n: 'Care Aides', c: 28, courses: 9, comp: 86 },
+      { n: 'Licensed Practical Nurses', c: 9, courses: 11, comp: 94 },
+      { n: 'Registered Nurses', c: 5, courses: 13, comp: 100 },
+      { n: 'Food Services', c: 11, courses: 6, comp: 78 },
+      { n: 'Housekeeping', c: 8, courses: 7, comp: 91 },
+      { n: 'Recreation', c: 4, courses: 7, comp: 82 },
+      { n: 'Facilities', c: 3, courses: 6, comp: 67 },
+      { n: 'Administration', c: 6, courses: 5, comp: 100 }
+    ];
+    const catalogue = [
+      { n: 'Provincial Violence Prevention Curriculum', p: 'SWITCH BC · LearningHub', r: 'Renews every 3 years', a: 74, mins: '90 min' },
+      { n: 'Safe Handling & MSI Prevention', p: 'SafeCare BC', r: 'Renews annually', a: 71, mins: '3 hrs' },
+      { n: 'WHMIS 2015', p: 'WorkSafeBC', r: 'Renews annually', a: 74, mins: '45 min' },
+      { n: 'Infection Prevention & Control', p: 'SafeCare BC', r: 'Renews annually', a: 74, mins: '60 min' },
+      { n: 'N95 Respirator Fit Test', p: 'SafeCare BC', r: 'Renews annually', a: 52, mins: '30 min' },
+      { n: 'Occupational First Aid Level 1', p: 'WorkSafeBC', r: 'Renews every 3 years', a: 18, mins: '8 hrs' },
+      { n: 'FOODSAFE Level 1', p: 'BC Ministry of Health', r: 'Renews every 5 years', a: 14, mins: '8 hrs' },
+      { n: "San'yas Indigenous Cultural Safety — Core Health", p: 'PHSA', r: 'No renewal', a: 74, mins: '8 hrs' },
+      { n: 'Gentle Persuasive Approaches in Dementia Care', p: 'GPA', r: 'Renews every 2 years', a: 45, mins: '7 hrs' },
+      { n: 'Emergency Preparedness & Fire Safety', p: 'New Vista Society', r: 'Renews annually', a: 74, mins: '40 min' },
+      { n: 'Hand Hygiene', p: 'Fraser Health LearningHub', r: 'Renews annually', a: 74, mins: '20 min' },
+      { n: 'Joint OH&S Committee Training', p: 'WorkSafeBC', r: 'Renews annually', a: 8, mins: '8 hrs' }
+    ];
+    members.forEach(m => { m.pct = Math.round(m.done / m.tot * 100) + '%'; });
+    teams.forEach((t, i) => { t.pct = t.comp + '%'; t.sel = i === 0; });
+
+    const matrixCols = ['Violence Prev.', 'Safe Handling', 'WHMIS 2015', 'Infection Ctrl', 'N95 Fit Test', 'First Aid L1', 'FOODSAFE', "San'yas ICS", 'GPA Dementia', 'Fire Safety', 'Hand Hygiene', 'JOHSC'];
+    const mx = { o: { ok: true }, d: { due: true }, x: { over: true }, t: { todo: true }, n: { na: true } };
+    const matrixSpec = [
+      ['Amrit Dhaliwal', 'AD', 'ooooootononn', '12/12'],
+      ['Grace Okonkwo', 'GO', 'oooodoonoooo', '10/11'],
+      ['Marisol Reyes', 'MR', 'oxoodnnotoon', '6/9'],
+      ['Tomas Berg', 'TB', 'oonontdonton', '8/9'],
+      ['Lena Petrov', 'LP', 'oooooonooooo', '13/13'],
+      ['Ravi Sekhon', 'RS', 'oonoonnotoon', '7/7'],
+      ['Aiko Tanaka', 'AT', 'ootonnnotoon', '5/7'],
+      ['Daniel Mwangi', 'DM', 'tttttnntttnn', '0/9'],
+      ['Fatima Haidari', 'FH', 'ooooonnotoon', '9/9'],
+      ['Colin Frizzell', 'CF', 'onxonnnotonn', '4/6']
+    ];
+    const matrixRows = matrixSpec.map(r => ({ n: r[0], i: r[1], score: r[3], cells: r[2].split('').map(ch => mx[ch] || mx.n) }));
+
+    const careAideCourses = ['Violence Prevention', 'Safe Handling & MSI', 'WHMIS 2015', 'Infection Prevention & Control', 'N95 Fit Test', "San'yas ICS Core Health", 'GPA Dementia Care', 'Fire Safety', 'Hand Hygiene'];
+
+    const memberCourses = [
+      { n: 'Safe Handling & MSI Prevention', p: 'SafeCare BC', src: 'from team Care Aides', completed: 'Done 14 Jun 2025', status: 'Expired 14 Jun', over: true, cert: true },
+      { n: 'N95 Respirator Fit Test', p: 'SafeCare BC', src: 'from team Care Aides', completed: 'Done 18 Aug 2025', status: 'Expires 18 Aug', due: true, cert: true },
+      { n: 'Gentle Persuasive Approaches in Dementia Care', p: 'GPA', src: 'assigned by Janice, 28 Jul', completed: '—', status: 'Not started', todo: true, cert: false },
+      { n: 'Provincial Violence Prevention Curriculum', p: 'SWITCH BC', src: 'from team Care Aides', completed: 'Done 3 Mar 2026', status: 'Valid to Mar 2029', ok: true, cert: true },
+      { n: 'WHMIS 2015', p: 'WorkSafeBC', src: 'from team Care Aides', completed: 'Done 12 Jan 2026', status: 'Valid to Jan 2027', ok: true, cert: true },
+      { n: 'Infection Prevention & Control', p: 'SafeCare BC', src: 'from team Care Aides', completed: 'Done 9 Feb 2026', status: 'Valid to Feb 2027', ok: true, cert: true },
+      { n: 'Hand Hygiene', p: 'Fraser Health', src: 'from team Care Aides', completed: 'Done 2 Apr 2026', status: 'Valid to Apr 2027', ok: true, cert: true },
+      { n: "San'yas Indigenous Cultural Safety — Core Health", p: 'PHSA', src: 'from team Care Aides', completed: 'Done 6 Nov 2024', status: 'No renewal', ok: true, cert: true },
+      { n: 'Emergency Preparedness & Fire Safety', p: 'New Vista Society', src: 'from team Care Aides', completed: 'Done 21 Oct 2025', status: 'Valid to Oct 2026', ok: true, cert: true }
+    ];
+
+    const activity = [
+      { t: 'Reminder email sent — Safe Handling overdue', d: '3 Aug 2026, 6:00 am' },
+      { t: 'GPA Dementia Care assigned by Janice Whitlock', d: '28 Jul 2026, 2:14 pm' },
+      { t: 'Certificate uploaded — Hand Hygiene', d: '2 Apr 2026, 9:41 am' },
+      { t: 'Moved from Recreation to Care Aides', d: '11 Jan 2026, 10:02 am' },
+      { t: 'Invite accepted', d: '4 Feb 2023, 8:30 am' }
+    ];
+
+    const teamCourses = [
+      { n: 'Provincial Violence Prevention Curriculum', r: 'Renews every 3 years', cur: 28 },
+      { n: 'Safe Handling & MSI Prevention', r: 'Renews annually', cur: 25 },
+      { n: 'WHMIS 2015', r: 'Renews annually', cur: 28 },
+      { n: 'Infection Prevention & Control', r: 'Renews annually', cur: 27 },
+      { n: 'N95 Respirator Fit Test', r: 'Renews annually', cur: 24 },
+      { n: "San'yas Indigenous Cultural Safety — Core Health", r: 'No renewal', cur: 28 },
+      { n: 'Gentle Persuasive Approaches in Dementia Care', r: 'Renews every 2 years', cur: 21 },
+      { n: 'Emergency Preparedness & Fire Safety', r: 'Renews annually', cur: 28 },
+      { n: 'Hand Hygiene', r: 'Renews annually', cur: 26 }
+    ];
+
+    const teamPeople = [
+      { n: 'Amrit Dhaliwal', i: 'AD', ok: true }, { n: 'Marisol Reyes', i: 'MR', over: true },
+      { n: 'Fatima Haidari', i: 'FH', ok: true }, { n: 'Daniel Mwangi', i: 'DM', due: true },
+      { n: 'Joanne Pele', i: 'JP', ok: true }, { n: 'Hana Yusuf', i: 'HY', ok: true },
+      { n: 'Bev Cardinal', i: 'BC', due: true }, { n: 'Nikhil Rao', i: 'NR', ok: true },
+      { n: 'Elsie Vandenberg', i: 'EV', ok: true }, { n: 'Suki Lam', i: 'SL', ok: true },
+      { n: 'Paulo Mendes', i: 'PM', over: true }, { n: 'Deb Kirkland', i: 'DK', ok: true }
+    ];
+
+    const selectedCourses = [
+      { n: 'Gentle Persuasive Approaches in Dementia Care', due: '3 Sep 2026' },
+      { n: 'Safe Handling & MSI Prevention', due: '3 Sep 2026' },
+      { n: 'Hand Hygiene', due: '18 Aug 2026' }
+    ];
+
+    const atRisk = [
+      { who: 'Marisol Reyes', course: 'Safe Handling & MSI Prevention', team: 'Care Aides', when: '51 days over', over: true },
+      { who: 'Colin Frizzell', course: 'WHMIS 2015', team: 'Facilities', when: '33 days over', over: true },
+      { who: 'Paulo Mendes', course: 'N95 Respirator Fit Test', team: 'Care Aides', when: '12 days over', over: true },
+      { who: 'Grace Okonkwo', course: 'N95 Respirator Fit Test', team: 'LPNs', when: 'in 9 days', due: true },
+      { who: 'Tomas Berg', course: 'FOODSAFE Level 1', team: 'Food Services', when: 'in 16 days', due: true },
+      { who: 'Bev Cardinal', course: 'Infection Prevention & Control', team: 'Care Aides', when: 'in 6 days', due: true },
+      { who: 'Hana Yusuf', course: 'Emergency Preparedness & Fire Safety', team: 'Care Aides', when: 'in 11 days', due: true },
+      { who: 'Deb Kirkland', course: 'Hand Hygiene', team: 'Care Aides', when: 'in 13 days', due: true },
+      { who: 'Suki Lam', course: 'Violence Prevention Curriculum', team: 'Care Aides', when: 'in 14 days', due: true }
+    ];
+
+    const auditLog = [
+      { t: 'Janice Whitlock assigned GPA Dementia Care to 45 people', d: '28 Jul 2026, 2:14 pm' },
+      { t: 'Marcus Ede archived Peter Salmond', d: '24 Jul 2026, 11:02 am' },
+      { t: 'Janice Whitlock added Hand Hygiene to team Care Aides', d: '19 Jul 2026, 4:38 pm' },
+      { t: 'Janice Whitlock invited Daniel Mwangi', d: '1 Aug 2026, 9:15 am' }
+    ];
+
+    const emailRules = [
+      { t: 'A course is assigned', d: 'Sent the moment an admin assigns a course, or when someone joins a team that requires it.', who: 'the staff member', on: true },
+      { t: 'A certificate is 14 days from expiring', d: 'One reminder, two weeks out, with a link to renew and upload.', who: 'the staff member', on: true },
+      { t: 'A certificate has expired', d: 'Sent on the expiry date and every 7 days after until it is renewed.', who: 'the staff member and their team lead', on: true },
+      { t: 'A deadline is missed on a new assignment', d: 'For courses assigned with a due date the person has not met.', who: 'the staff member and their team lead', on: true },
+      { t: 'Weekly compliance digest', d: 'A summary of expiries, overdue courses and new certificates uploaded.', who: 'administrators', on: true },
+      { t: 'A certificate is uploaded', d: 'A receipt confirming what was recorded and the new expiry date.', who: 'the staff member', off: true }
+    ];
+
+    const onboardingFirst = [
+      { n: 'Provincial Violence Prevention Curriculum', p: 'SWITCH BC', mins: '90 min' },
+      { n: 'Emergency Preparedness & Fire Safety', p: 'New Vista Society', mins: '40 min' },
+      { n: 'Hand Hygiene', p: 'Fraser Health', mins: '20 min' }
+    ];
+    const onboardingLater = [
+      { n: 'Safe Handling & MSI Prevention', p: 'SafeCare BC', mins: '3 hrs' },
+      { n: 'WHMIS 2015', p: 'WorkSafeBC', mins: '45 min' },
+      { n: "San'yas Indigenous Cultural Safety — Core Health", p: 'PHSA', mins: '8 hrs' }
+    ];
+
+    const adminItems = ['Overview', 'Members', 'Teams', 'Courses', 'Compliance', 'Notifications', 'Settings'];
+    return {
+      staffNav1: nav('My training', ['My training', 'My certificates', 'Help']),
+      staffNav2: nav('My certificates', ['My training', 'My certificates', 'Help']),
+      adminMembers: nav('Members', adminItems),
+      adminTeams: nav('Teams', adminItems),
+      adminCourses: nav('Courses', adminItems),
+      adminCompliance: nav('Compliance', adminItems),
+      adminNotify: nav('Notifications', adminItems),
+      needsAction, doneCourses, members, teams, catalogue,
+      matrixCols, matrixRows, careAideCourses, memberCourses, activity, teamCourses, teamPeople,
+      selectedCourses, atRisk, auditLog, emailRules, onboardingFirst, onboardingLater
+    };
+  }
+}
+</script>
+</body>
+</html>
